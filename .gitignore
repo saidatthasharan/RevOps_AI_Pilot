@@ -1,13 +1,49 @@
+# Terraform local/runtime
 .terraform/
+.terraform.lock.hcl
 *.tfstate
 *.tfstate.*
 *.tfplan
 tfplan*
 crash.log
 backend.hcl
-*.auto.tfvars
+**/backend.hcl
+!*.hcl.example
 override.tf
 override.tf.json
 *_override.tf
-.env*
-.terraform.lock.hcl
+
+# Never commit real environment values or certificates
+terraform.tfvars
+**/terraform.tfvars
+*.auto.tfvars
+!*.tfvars.example
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+**/secrets/
+
+# Node / JS monorepo
+node_modules/
+.pnpm-store/
+dist/
+build/
+coverage/
+playwright-report/
+test-results/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
