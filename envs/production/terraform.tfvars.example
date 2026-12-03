@@ -1,0 +1,26 @@
+# PRODUCTION — non-secret template only. Copy locally to terraform.tfvars and fill in.
+aws_account_id = "REPLACE_WITH_PRODUCTION_ACCOUNT_ID"
+environment = "production"
+data_classification = "customer"
+domain_name = "app.REPLACE_WITH_YOUR_DOMAIN"
+vpc_cidr = "10.30.0.0/16"
+az_count = 2
+nat_gateway_mode = "single"
+task_cpu = 512
+task_memory = 1024
+desired_count = 2
+autoscaling_min = 2
+autoscaling_max = 4
+db_instance_class = "db.t4g.small"
+db_allocated_storage = 50
+db_max_allocated_storage = 200
+db_multi_az = false
+db_backup_retention_days = 14
+db_max_connections_alarm = 100
+deletion_protection = true
+log_retention_days = 90
+origin_mtls_enabled = true
+app_release_gate_confirmed = false
+app_environment = { REVPILOT_DEMO_MODE = "false" }
+alert_emails = ["REPLACE_WITH_ALERT_EMAIL"]
+monthly_budget_usd = 250
