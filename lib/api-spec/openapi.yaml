@@ -1,0 +1,1145 @@
+openapi: 3.1.0
+info:
+  title: Api
+  version: 1.0.0
+  description: RevPilot AI synthetic revenue operations prototype
+servers:
+  - url: /api
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      responses:
+        "200":
+          description: Health
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/HealthStatus" }
+  /revpilot/demo-persona:
+    post:
+      operationId: selectDemoPersona
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/DemoPersonaInput" }
+      responses:
+        "200":
+          description: Explicitly selected demo-only persona
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/DemoPersonaResponse" }
+  /revpilot/integrations:
+    get:
+      operationId: getIntegrations
+      responses:
+        "200":
+          description: Tenant-scoped integration catalogue, configuration, mock events and commercial setup
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/IntegrationsResponse" }
+  /revpilot/integrations/mymark/setup:
+    patch:
+      operationId: saveMyMarkSetup
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/MyMarkSetupInput" }
+      responses:
+        "200":
+          description: Saved tenant-scoped MyMark setup metadata; no credential is stored and no connection is made
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/MyMarkSetup" }
+  /revpilot/integrations/{connectorId}:
+    patch:
+      operationId: updateIntegration
+      parameters:
+        - { name: connectorId, in: path, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/IntegrationConfigInput" }
+      responses:
+        "200":
+          description: Saved demo connector preferences
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/IntegrationConfig" }
+  /revpilot/integrations/{connectorId}/test:
+    post:
+      operationId: testIntegration
+      parameters:
+        - { name: connectorId, in: path, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: Synthetic-only connector test result
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/IntegrationTestResult" }
+  /revpilot/integration-actions:
+    post:
+      operationId: createIntegrationAction
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/IntegrationActionInput" }
+      responses:
+        "200":
+          description: Exact cross-system action submitted for human approval
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/IntegrationAction" }
+  /revpilot/integration-actions/{id}/decision:
+    post:
+      operationId: decideIntegrationAction
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/IntegrationActionDecision" }
+      responses:
+        "200":
+          description: Approved or rejected mock action and verified result
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/IntegrationAction" }
+  /revpilot/integration-actions/{id}/retry:
+    post:
+      operationId: retryIntegrationAction
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: Retried an approved, idempotent mock action
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/IntegrationAction" }
+  /revpilot/business-config:
+    patch:
+      operationId: updateBusinessConfig
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/BusinessConfigInput" }
+      responses:
+        "200":
+          description: Saved illustrative organisation configuration
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/BusinessConfig" }
+  /integrations/jira/oauth/start:
+    post:
+      operationId: startJiraOAuth
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/JiraOAuthStartInput" }
+      responses:
+        "200":
+          description: Atlassian authorization URL and requested scopes
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/JiraOAuthStartResult" }
+  /integrations/jira/connection:
+    get:
+      operationId: getJiraConnection
+      responses:
+        "200":
+          description: Organization Jira connection metadata; never includes credentials
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/JiraConnection" }
+    delete:
+      operationId: revokeJiraConnection
+      responses:
+        "200":
+          description: Revoked the organization's Jira connection
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/JiraConnectionRevocation" }
+  /integrations/jira/actions:
+    get:
+      operationId: listJiraActions
+      responses:
+        "200":
+          description: Tenant-scoped live Jira action requests
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/JiraActionList" }
+    post:
+      operationId: createJiraAction
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/JiraIssueInput" }
+      responses:
+        "201":
+          description: Jira write request awaiting organization-admin approval
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/JiraAction" }
+  /integrations/jira/actions/{id}/approve:
+    post:
+      operationId: approveJiraAction
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/JiraActionApprovalInput" }
+      responses:
+        "200":
+          description: Approved Jira action executed and verified
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/JiraAction" }
+  /integrations/jira/actions/{id}/retry:
+    post:
+      operationId: retryJiraAction
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/JiraActionApprovalInput" }
+      responses:
+        "200":
+          description: Safely retried an eligible Jira action
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/JiraAction" }
+  /revpilot/workspace:
+    get:
+      operationId: getWorkspace
+      responses:
+        "200":
+          description: Complete tenant-scoped synthetic workspace
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Workspace" }
+  /revpilot/leads/{id}/qualify:
+    post:
+      operationId: qualifyLead
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: Qualification
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Lead" }
+  /revpilot/opportunities/{id}/recover:
+    post:
+      operationId: recoverOpportunity
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: Workflow run and exact proposed approval
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Run" }
+  /revpilot/approvals/{id}/decision:
+    post:
+      operationId: decideApproval
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ApprovalDecision" }
+      responses:
+        "200":
+          description: Updated approval with execution outcome
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Approval" }
+  /revpilot/approvals/{id}/retry:
+    post:
+      operationId: retryExecution
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: Retried idempotent execution
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Approval" }
+  /revpilot/settings:
+    patch:
+      operationId: updateSettings
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/SettingsInput" }
+      responses:
+        "200":
+          description: Safe settings
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Settings" }
+  /revpilot/evaluations/run:
+    post:
+      operationId: runEvaluations
+      responses:
+        "200":
+          description: Actually executed deterministic scenarios
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Evaluation" }
+  /revpilot/operations:
+    get:
+      operationId: getOperationsWorkspace
+      responses:
+        "200":
+          description: Tenant-scoped workflow and agent operations view
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/OperationsWorkspace" }
+  /revpilot/agents/{agentId}:
+    patch:
+      operationId: updateAgentConfiguration
+      parameters:
+        - { name: agentId, in: path, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/AgentConfigurationInput" }
+      responses:
+        "200":
+          description: Updated safe agent configuration
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AgentConfiguration" }
+  /revpilot/workflows:
+    post:
+      operationId: createWorkflowDefinition
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/WorkflowCreateInput" }
+      responses:
+        "201":
+          description: Created a synthetic workflow definition from a supported template
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/WorkflowDefinition" }
+  /revpilot/workflows/{workflowId}:
+    patch:
+      operationId: updateWorkflowDefinition
+      parameters:
+        - { name: workflowId, in: path, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/WorkflowUpdateInput" }
+      responses:
+        "200":
+          description: Updated a workflow definition and version
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/WorkflowDefinition" }
+  /revpilot/workflows/{workflowId}/test:
+    post:
+      operationId: testWorkflowDefinition
+      parameters:
+        - { name: workflowId, in: path, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/WorkflowRunInput" }
+      responses:
+        "200":
+          description: Persisted deterministic test run; no approval or write action created
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/WorkflowRun" }
+  /revpilot/workflows/{workflowId}/run:
+    post:
+      operationId: runWorkflowDefinition
+      parameters:
+        - { name: workflowId, in: path, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/WorkflowRunInput" }
+      responses:
+        "200":
+          description: Started workflow and created or reused the existing approval-bound recovery run
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/WorkflowRun" }
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      required: [status]
+      properties:
+        status: { type: string }
+    Qualification:
+      type: object
+      required: [fit, intent, priority, evidence, missingFields, suggestedAction, explanation]
+      properties:
+        fit: { type: integer }
+        intent: { type: integer }
+        priority: { type: string }
+        evidence: { type: array, items: { type: string } }
+        missingFields: { type: array, items: { type: string } }
+        suggestedAction: { type: string }
+        explanation: { type: string }
+    Lead:
+      type: object
+      required: [id, name, title, company, industry, companySize, budget, requirement, timeline, engagement, source, qualification]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        title: { type: string }
+        company: { type: string }
+        industry: { type: string }
+        companySize: { type: integer }
+        budget: { type: ["number", "null"] }
+        requirement: { type: string }
+        timeline: { type: ["integer", "null"] }
+        engagement: { type: array, items: { type: string } }
+        source: { type: string }
+        qualification: { $ref: "#/components/schemas/Qualification" }
+    Activity:
+      type: object
+      required: [id, opportunityId, type, subject, content, timestamp, simulated]
+      properties:
+        id: { type: string }
+        opportunityId: { type: string }
+        type: { type: string }
+        subject: { type: string }
+        content: { type: string }
+        timestamp: { type: string }
+        simulated: { type: boolean }
+    Opportunity:
+      type: object
+      required: [id, name, account, accountId, contact, email, owner, industry, value, stage, probability, closeDate, lastActivityAt, inactivityDays, health, riskReasons, requirement, activities]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        account: { type: string }
+        accountId: { type: string }
+        contact: { type: string }
+        email: { type: string }
+        owner: { type: string }
+        industry: { type: string }
+        value: { type: number }
+        stage: { type: string }
+        probability: { type: number }
+        closeDate: { type: string }
+        lastActivityAt: { type: string }
+        inactivityDays: { type: integer }
+        health: { type: string }
+        riskReasons: { type: array, items: { type: string } }
+        requirement: { type: string }
+        activities: { type: array, items: { $ref: "#/components/schemas/Activity" } }
+    TimelineStep:
+      type: object
+      required: [id, agent, label, status, timestamp, input, output]
+      properties:
+        id: { type: string }
+        agent: { type: string }
+        label: { type: string }
+        status: { type: string }
+        timestamp: { type: string }
+        input: { type: string }
+        output: { type: string }
+    Recommendation:
+      type: object
+      required: [observedFacts, hypotheses, nextAction, evidence, confidence, subject, draft, provider]
+      properties:
+        observedFacts: { type: array, items: { type: string } }
+        hypotheses: { type: array, items: { type: string } }
+        nextAction: { type: string }
+        evidence: { type: array, items: { type: string } }
+        confidence: { type: number }
+        subject: { type: string }
+        draft: { type: string }
+        provider: { type: string }
+    Run:
+      type: object
+      required: [id, correlationId, opportunityId, opportunityName, status, provider, startedAt, updatedAt, timeline]
+      properties:
+        id: { type: string }
+        correlationId: { type: string }
+        opportunityId: { type: string }
+        opportunityName: { type: string }
+        status: { type: string }
+        provider: { type: string }
+        startedAt: { type: string }
+        updatedAt: { type: string }
+        error: { type: string }
+        approvalId: { type: string }
+        recommendation: { $ref: "#/components/schemas/Recommendation" }
+        timeline: { type: array, items: { $ref: "#/components/schemas/TimelineStep" } }
+    ProposedAction:
+      type: object
+      required: [tool, opportunityId, recipient, subject, content, simulated]
+      properties:
+        tool: { type: string }
+        opportunityId: { type: string }
+        recipient: { type: string }
+        subject: { type: string }
+        content: { type: string }
+        simulated: { type: boolean }
+    Approval:
+      type: object
+      required: [id, runId, opportunityId, opportunityName, account, value, status, createdAt, expiresAt, actionHash, action, evidence, idempotencyKey, outcome]
+      properties:
+        id: { type: string }
+        runId: { type: string }
+        opportunityId: { type: string }
+        opportunityName: { type: string }
+        account: { type: string }
+        value: { type: number }
+        status: { type: string }
+        createdAt: { type: string }
+        expiresAt: { type: string }
+        actionHash: { type: string }
+        action: { $ref: "#/components/schemas/ProposedAction" }
+        evidence: { type: array, items: { type: string } }
+        idempotencyKey: { type: string }
+        outcome: { type: string }
+        approvedBy: { type: string }
+        decidedAt: { type: string }
+        activityId: { type: string }
+    ApprovalDecision:
+      type: object
+      additionalProperties: false
+      required: [decision, actionHash]
+      properties:
+        decision: { type: string, enum: [approve, reject] }
+        actionHash: { type: string }
+        reason: { type: string, maxLength: 500 }
+    AuditEvent:
+      type: object
+      required: [id, timestamp, correlationId, actor, action, entityId, status, detail]
+      properties:
+        id: { type: string }
+        timestamp: { type: string }
+        correlationId: { type: string }
+        actor: { type: string }
+        action: { type: string }
+        entityId: { type: string }
+        status: { type: string }
+        detail: { type: string }
+    ToolExecution:
+      type: object
+      required: [id, runId, correlationId, tool, status, attempts, timestamp, input, output]
+      properties:
+        id: { type: string }
+        runId: { type: string }
+        correlationId: { type: string }
+        tool: { type: string }
+        status: { type: string }
+        attempts: { type: integer }
+        timestamp: { type: string }
+        input: { type: string }
+        output: { type: string }
+    Evaluation:
+      type: object
+      required: [id, category, name, expected, actual, status]
+      properties:
+        id: { type: string }
+        category: { type: string }
+        name: { type: string }
+        expected: { type: string }
+        actual: { type: string }
+        status: { type: string }
+        executedAt: { type: string }
+    SettingsInput:
+      type: object
+      additionalProperties: false
+      required: [operatingMode, simulateFailure]
+      properties:
+        operatingMode: { type: string, enum: [Observe, Approve, Autonomous] }
+        simulateFailure: { type: boolean }
+    Settings:
+      type: object
+      required: [operatingMode, simulateFailure, demoMode, provider, geminiConfigured, approvalRequired, crmConnected, limitations]
+      properties:
+        operatingMode: { type: string }
+        simulateFailure: { type: boolean }
+        demoMode: { type: boolean }
+        provider: { type: string }
+        geminiConfigured: { type: boolean }
+        approvalRequired: { type: boolean }
+        crmConnected: { type: boolean }
+        limitations: { type: array, items: { type: string } }
+    DemoPersonaInput:
+      type: object
+      additionalProperties: false
+      required: [persona]
+      properties:
+        persona:
+          type: ["string", "null"]
+          enum: [sales-rep, sales-manager, null]
+    DemoPersonaResponse:
+      type: object
+      required: [demoPersona, roleLabel, notice]
+      properties:
+        demoPersona:
+          type: ["string", "null"]
+          enum: [sales-rep, sales-manager, null]
+        roleLabel: { type: string }
+        notice: { type: string }
+    ConnectorOperation:
+      type: object
+      additionalProperties: false
+      required: [id, label, access, availability, requiresApproval, demoAvailable, disabledInDemo]
+      properties:
+        id: { type: string }
+        label: { type: string }
+        access: { type: string, enum: [read, write, webhook] }
+        availability: { type: string, enum: [demo_mock, scaffolded, credentials_required, connected, live_verified, error, disconnected] }
+        requiresApproval: { type: boolean }
+        demoAvailable: { type: boolean }
+        disabledInDemo: { type: boolean }
+    IntegrationFieldMapping:
+      type: object
+      additionalProperties: false
+      required: [sourceField, targetField]
+      properties:
+        sourceField: { type: string, minLength: 1, maxLength: 120 }
+        targetField: { type: string, minLength: 1, maxLength: 120 }
+    IntegrationConnector:
+      type: object
+      required: [id, name, category, readiness, connectionStatus, description, capabilities, operations, fieldMappings, setupRequirements, requiredScopes, mockAvailable, liveVerified, enabled, readEnabled, writeEnabled, workflows, lastTestAt, lastTestStatus, lastSuccessfulSync, syncDirection, dataFreshness, health, lastError, retryCount, mockWriteAllowed]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        category: { type: string, enum: [work_management, crm, erp, productivity] }
+        readiness: { type: string, enum: [demo_mock, architecture_ready, connect_required, live_verified] }
+        connectionStatus: { type: string, enum: [demo_mock, scaffolded, credentials_required, connected, live_verified, error, disconnected] }
+        description: { type: string }
+        capabilities: { type: array, items: { type: string } }
+        operations: { type: array, items: { $ref: "#/components/schemas/ConnectorOperation" } }
+        fieldMappings: { type: array, maxItems: 40, items: { $ref: "#/components/schemas/IntegrationFieldMapping" } }
+        setupRequirements: { type: array, items: { type: string } }
+        requiredScopes: { type: array, items: { type: string } }
+        mockAvailable: { type: boolean }
+        liveVerified: { type: boolean }
+        enabled: { type: boolean }
+        readEnabled: { type: boolean }
+        writeEnabled: { type: boolean }
+        workflows: { type: array, items: { type: string } }
+        lastTestAt: { type: ["string", "null"] }
+        lastTestStatus: { type: string }
+        lastSuccessfulSync: { type: ["string", "null"] }
+        syncDirection: { type: string }
+        dataFreshness: { type: string }
+        health: { type: string }
+        lastError: { type: ["string", "null"] }
+        retryCount: { type: integer }
+        mockWriteAllowed: { type: boolean }
+    MyMarkSetup:
+      type: object
+      additionalProperties: false
+      required: [connectorId, apiBaseUrl, servicePrincipalId, scopes, eventSubscriptions, fieldMappings, enabled, connectionStatus, credentialStatus, lastHandshakeAt, lastSuccessfulSync, health, lastError, updatedAt, notice]
+      properties:
+        connectorId: { type: string, enum: [mymark-erp-ops] }
+        apiBaseUrl: { type: ["string", "null"] }
+        servicePrincipalId: { type: ["string", "null"] }
+        scopes: { type: array, items: { type: string } }
+        eventSubscriptions: { type: array, items: { type: string } }
+        fieldMappings: { type: array, maxItems: 40, items: { $ref: "#/components/schemas/IntegrationFieldMapping" } }
+        enabled: { type: boolean }
+        connectionStatus: { type: string, enum: [scaffolded, credentials_required, connected, live_verified, error, disconnected] }
+        credentialStatus: { type: string, enum: [not_provisioned, credentials_required, stored_server_side] }
+        lastHandshakeAt: { type: ["string", "null"] }
+        lastSuccessfulSync: { type: ["string", "null"] }
+        health: { type: string }
+        lastError: { type: ["string", "null"] }
+        updatedAt: { type: ["string", "null"] }
+        notice: { type: string }
+    MyMarkSetupInput:
+      type: object
+      additionalProperties: false
+      required: [apiBaseUrl, servicePrincipalId, scopes, eventSubscriptions, fieldMappings]
+      properties:
+        apiBaseUrl: { type: ["string", "null"], maxLength: 300 }
+        servicePrincipalId: { type: ["string", "null"], maxLength: 200 }
+        scopes:
+          type: array
+          maxItems: 6
+          uniqueItems: true
+          items:
+            type: string
+            enum: [projects:read, tasks:read, commitments:read, customers:read, orders:read, work_items:create]
+        eventSubscriptions:
+          type: array
+          maxItems: 5
+          uniqueItems: true
+          items:
+            type: string
+            enum: [project.updated, task.updated, commitment.updated, customer.updated, order.status_changed]
+        fieldMappings:
+          type: array
+          maxItems: 40
+          items: { $ref: "#/components/schemas/IntegrationFieldMapping" }
+    IntegrationConfig:
+      type: object
+      required: [connectorId, enabled, mode, readEnabled, writeEnabled, workflows, simulateFailure, fieldMappings]
+      properties:
+        connectorId: { type: string }
+        enabled: { type: boolean }
+        mode: { type: string, enum: [mock] }
+        readEnabled: { type: boolean }
+        writeEnabled: { type: boolean }
+        workflows: { type: array, items: { type: string } }
+        simulateFailure: { type: boolean }
+        fieldMappings: { type: array, maxItems: 40, items: { $ref: "#/components/schemas/IntegrationFieldMapping" } }
+    IntegrationConfigInput:
+      type: object
+      additionalProperties: false
+      required: [enabled, mode, readEnabled, writeEnabled, workflows, simulateFailure]
+      properties:
+        enabled: { type: boolean }
+        mode: { type: string, enum: [mock] }
+        readEnabled: { type: boolean }
+        writeEnabled: { type: boolean }
+        workflows:
+          type: array
+          items: { type: string }
+        simulateFailure: { type: boolean }
+        fieldMappings:
+          type: array
+          maxItems: 40
+          items: { $ref: "#/components/schemas/IntegrationFieldMapping" }
+    IntegrationTestResult:
+      type: object
+      required: [connectorId, status, testedAt, synthetic, message]
+      properties:
+        connectorId: { type: string }
+        status: { type: string, enum: [passed, failed] }
+        testedAt: { type: string }
+        synthetic: { type: boolean }
+        message: { type: string }
+    IntegrationEvent:
+      type: object
+      required: [id, connectorId, kind, status, timestamp, detail, correlationId]
+      properties:
+        id: { type: string }
+        connectorId: { type: string }
+        kind: { type: string }
+        status: { type: string }
+        timestamp: { type: string }
+        detail: { type: string }
+        correlationId: { type: string }
+    IntegrationActionPayload:
+      type: object
+      required: [kind, opportunityId, account, opportunityName, title, description, assignee, priority, dueDate, workItemId, status]
+      properties:
+        kind: { type: string, enum: [create_task, create_issue, create_epic, update_task, update_issue, update_epic, update_crm_note] }
+        opportunityId: { type: string }
+        account: { type: string }
+        opportunityName: { type: string }
+        title: { type: string }
+        description: { type: string }
+        assignee: { type: string }
+        priority: { type: string }
+        dueDate: { type: string }
+        workItemId: { type: ["string", "null"] }
+        status: { type: ["string", "null"] }
+    IntegrationAction:
+      type: object
+      required: [id, connectorId, targetSystem, targetRecord, payload, payloadHash, status, createdAt, expiresAt, idempotencyKey, outcome, attempts]
+      properties:
+        id: { type: string }
+        connectorId: { type: string }
+        targetSystem: { type: string }
+        targetRecord: { type: string }
+        payload: { $ref: "#/components/schemas/IntegrationActionPayload" }
+        payloadHash: { type: string }
+        status: { type: string }
+        createdAt: { type: string }
+        expiresAt: { type: string }
+        idempotencyKey: { type: string }
+        outcome: { type: string }
+        attempts: { type: integer }
+        approvedBy: { type: ["string", "null"] }
+        workItemId: { type: ["string", "null"] }
+        nextRetryAt: { type: ["string", "null"] }
+    IntegrationActionInput:
+      type: object
+      additionalProperties: false
+      required: [connectorId, opportunityId, kind]
+      properties:
+        connectorId: { type: string, enum: [clickup, jira, salesforce, hubspot, dynamics-crm, zoho-crm, sap-s4, oracle-erp, netsuite, dynamics-business-central, dynamics-finance-operations, microsoft-365, mymark-erp-ops] }
+        opportunityId: { type: string }
+        kind: { type: string, enum: [create_task, create_issue, create_epic, update_task, update_issue, update_epic, update_crm_note] }
+        workItemId: { type: string }
+        status: { type: string, enum: [Open, In progress, Blocked, Done] }
+        assignee: { type: string, maxLength: 150 }
+        priority: { type: string, enum: [Low, Normal, High, Urgent] }
+        dueDate: { type: string, format: date }
+    IntegrationActionDecision:
+      type: object
+      additionalProperties: false
+      required: [decision, payloadHash]
+      properties:
+        decision: { type: string, enum: [approve, reject] }
+        payloadHash: { type: string }
+        reason: { type: string, maxLength: 500 }
+    JiraOAuthStartInput:
+      type: object
+      additionalProperties: false
+      required: [scopeMode]
+      properties:
+        scopeMode: { type: string, enum: [read, read_write] }
+    JiraOAuthStartResult:
+      type: object
+      required: [authorizationUrl, requestedScopes, expiresInSeconds]
+      properties:
+        authorizationUrl: { type: string, format: uri }
+        requestedScopes: { type: array, items: { type: string } }
+        expiresInSeconds: { type: integer }
+    JiraConnection:
+      type: object
+      required: [connected, revoked, siteName, siteUrl, scopes, updatedAt, health, healthUpdatedAt, lastSuccessfulAt, lastError]
+      properties:
+        connected: { type: boolean }
+        revoked: { type: boolean }
+        siteName: { type: ["string", "null"] }
+        siteUrl: { type: ["string", "null"], format: uri }
+        connectedBy: { type: ["string", "null"] }
+        accountName: { type: ["string", "null"] }
+        scopes: { type: array, items: { type: string } }
+        updatedAt: { type: ["string", "null"], format: date-time }
+        health: { type: string }
+        healthUpdatedAt: { type: ["string", "null"], format: date-time }
+        lastSuccessfulAt: { type: ["string", "null"], format: date-time }
+        lastError: { type: ["string", "null"] }
+    JiraConnectionRevocation:
+      type: object
+      required: [revoked]
+      properties:
+        revoked: { type: boolean }
+    JiraIssueInput:
+      type: object
+      additionalProperties: false
+      required: [operation, summary, description]
+      properties:
+        operation: { type: string, enum: [create, update] }
+        projectKey: { type: string, minLength: 1, maxLength: 20 }
+        issueType: { type: string, minLength: 1, maxLength: 80 }
+        issueKey: { type: string, pattern: "^[A-Z][A-Z0-9_]*-\\d+$" }
+        summary: { type: string, minLength: 1, maxLength: 255 }
+        description: { type: string, maxLength: 10000 }
+    JiraActionApprovalInput:
+      type: object
+      additionalProperties: false
+      required: [payloadHash]
+      properties:
+        payloadHash: { type: string, pattern: "^[a-f0-9]{64}$" }
+    JiraActionPayload:
+      type: object
+      required: [operation, summary, description]
+      properties:
+        operation: { type: string, enum: [create, update] }
+        projectKey: { type: string }
+        issueType: { type: string }
+        issueKey: { type: string }
+        summary: { type: string }
+        description: { type: string }
+    JiraActionAttempt:
+      type: object
+      additionalProperties: true
+      properties:
+        attemptNumber: { type: integer }
+        status: { type: string }
+        httpStatus: { type: ["integer", "null"] }
+        retryAfterMs: { type: ["integer", "null"] }
+        errorCode: { type: ["string", "null"] }
+        startedAt: { type: string, format: date-time }
+        finishedAt: { type: string, format: date-time }
+    JiraAction:
+      type: object
+      required: [id, operation, issueKey, payload, payloadHash, status, createdAt, expiresAt, approvedBy, result, errorCode, lastError, correlationId, attempts, retryAfterAt, attemptHistory]
+      properties:
+        id: { type: string, format: uuid }
+        operation: { type: string, enum: [create, update] }
+        issueKey: { type: ["string", "null"] }
+        payload: { $ref: "#/components/schemas/JiraActionPayload" }
+        payloadHash: { type: string }
+        status: { type: string }
+        createdAt: { type: string, format: date-time }
+        expiresAt: { type: string, format: date-time }
+        approvedBy: { type: ["string", "null"] }
+        result:
+          oneOf:
+            - { type: object, additionalProperties: true }
+            - { type: "null" }
+        errorCode: { type: ["string", "null"] }
+        lastError: { type: ["string", "null"] }
+        correlationId: { type: ["string", "null"] }
+        attempts: { type: integer }
+        retryAfterAt: { type: ["string", "null"], format: date-time }
+        attemptHistory: { type: array, items: { $ref: "#/components/schemas/JiraActionAttempt" } }
+    JiraActionList:
+      type: object
+      required: [actions]
+      properties:
+        actions: { type: array, items: { $ref: "#/components/schemas/JiraAction" } }
+    MockWorkItem:
+      type: object
+      required: [id, connectorId, targetSystem, targetRecord, payload, timestamp, updatedAt, status, idempotencyKey, verified]
+      properties:
+        id: { type: string }
+        connectorId: { type: string }
+        targetSystem: { type: string }
+        targetRecord: { type: string }
+        payload: { $ref: "#/components/schemas/IntegrationActionPayload" }
+        timestamp: { type: string }
+        updatedAt: { type: string }
+        status: { type: string, enum: [Open, In progress, Blocked, Done] }
+        idempotencyKey: { type: string }
+        verified: { type: boolean }
+    IntegrationWorkflow:
+      type: object
+      required: [id, name, description, categories, status]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        description: { type: string }
+        categories: { type: array, items: { type: string } }
+        status: { type: string }
+    BusinessConfig:
+      type: object
+      required: [industry, modules, planEntitlements, workflows, userRoles, usageLimits, planName, packagingDimensions, pricingNote]
+      properties:
+        industry: { type: string }
+        modules: { type: array, items: { type: string } }
+        planEntitlements: { type: array, items: { type: string } }
+        workflows: { type: array, items: { type: string } }
+        userRoles: { type: array, items: { type: string } }
+        usageLimits:
+          type: object
+          required: [activeUsers, activeWorkflows, monthlyRuns]
+          properties:
+            activeUsers: { type: integer }
+            activeWorkflows: { type: integer }
+            monthlyRuns: { type: integer }
+        planName: { type: string }
+        packagingDimensions: { type: array, items: { type: string } }
+        pricingNote: { type: string }
+    BusinessConfigInput:
+      type: object
+      additionalProperties: false
+      required: [industry, modules, planEntitlements, workflows, userRoles, usageLimits, planName, packagingDimensions]
+      properties:
+        industry: { type: string, minLength: 1, maxLength: 100 }
+        modules: { type: array, items: { type: string } }
+        planEntitlements: { type: array, items: { type: string } }
+        workflows: { type: array, items: { type: string } }
+        userRoles: { type: array, items: { type: string } }
+        usageLimits:
+          type: object
+          additionalProperties: false
+          required: [activeUsers, activeWorkflows, monthlyRuns]
+          properties:
+            activeUsers: { type: integer, minimum: 1, maximum: 100000 }
+            activeWorkflows: { type: integer, minimum: 1, maximum: 10000 }
+            monthlyRuns: { type: integer, minimum: 1, maximum: 10000000 }
+        planName: { type: string, minLength: 1, maxLength: 80 }
+        packagingDimensions: { type: array, items: { type: string } }
+    IntegrationsResponse:
+      type: object
+      required: [connectors, events, actions, workItems, workflows, providerSetups, businessConfig, notice]
+      properties:
+        connectors: { type: array, items: { $ref: "#/components/schemas/IntegrationConnector" } }
+        events: { type: array, items: { $ref: "#/components/schemas/IntegrationEvent" } }
+        actions: { type: array, items: { $ref: "#/components/schemas/IntegrationAction" } }
+        workItems: { type: array, items: { $ref: "#/components/schemas/MockWorkItem" } }
+        workflows: { type: array, items: { $ref: "#/components/schemas/IntegrationWorkflow" } }
+        providerSetups: { type: array, items: { $ref: "#/components/schemas/MyMarkSetup" } }
+        businessConfig: { $ref: "#/components/schemas/BusinessConfig" }
+        notice: { type: string }
+    Dashboard:
+      type: object
+      required: [pipelineValue, weightedForecast, openOpportunities, atRiskDeals, revenueAtRisk, followUpBacklog, trends, stages]
+      properties:
+        pipelineValue: { type: number }
+        weightedForecast: { type: number }
+        openOpportunities: { type: integer }
+        atRiskDeals: { type: integer }
+        revenueAtRisk: { type: number }
+        followUpBacklog: { type: integer }
+        trends:
+          type: array
+          items: { $ref: "#/components/schemas/TrendPoint" }
+        stages:
+          type: array
+          items: { $ref: "#/components/schemas/StageMetric" }
+    TrendPoint:
+      type: object
+      required: [date, pipeline, forecast]
+      properties:
+        date: { type: string }
+        pipeline: { type: number }
+        forecast: { type: number }
+    StageMetric:
+      type: object
+      required: [stage, count, value]
+      properties:
+        stage: { type: string }
+        count: { type: integer }
+        value: { type: number }
+    AgentConfiguration:
+      type: object
+      required: [id, name, purpose, enabled, allowedTools, availableTools, provider, updatedAt]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        purpose: { type: string }
+        enabled: { type: boolean }
+        allowedTools: { type: array, items: { type: string, enum: [retrieve_crm_context, create_simulated_crm_activity, verify_simulated_crm_activity] } }
+        availableTools: { type: array, items: { type: string, enum: [retrieve_crm_context, create_simulated_crm_activity, verify_simulated_crm_activity] } }
+        provider: { type: string }
+        updatedAt: { type: string }
+    AgentConfigurationInput:
+      type: object
+      additionalProperties: false
+      required: [enabled, allowedTools]
+      properties:
+        enabled: { type: boolean }
+        allowedTools: { type: array, items: { type: string, enum: [retrieve_crm_context, create_simulated_crm_activity, verify_simulated_crm_activity] } }
+    WorkflowStage:
+      type: object
+      required: [id, label, kind, agent, tool]
+      properties:
+        id: { type: string }
+        label: { type: string }
+        kind: { type: string, enum: [retrieve, condition, agent, approval, action, verification] }
+        agent: { type: string }
+        tool: { type: ["string", "null"] }
+    WorkflowDefinition:
+      type: object
+      required: [id, name, description, templateId, status, version, minimumInactivityDays, requiresApproval, synthetic, stages, createdAt, updatedAt]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        description: { type: string }
+        templateId: { type: string, enum: [stalled-opportunity-recovery] }
+        status: { type: string, enum: [active, paused, disabled] }
+        version: { type: integer }
+        minimumInactivityDays: { type: integer }
+        requiresApproval: { type: boolean, enum: [true] }
+        synthetic: { type: boolean, enum: [true] }
+        stages: { type: array, items: { $ref: "#/components/schemas/WorkflowStage" } }
+        createdAt: { type: string }
+        updatedAt: { type: string }
+    WorkflowCreateInput:
+      type: object
+      additionalProperties: false
+      required: [name, templateId, minimumInactivityDays]
+      properties:
+        name: { type: string, minLength: 1, maxLength: 100 }
+        templateId: { type: string, enum: [stalled-opportunity-recovery] }
+        minimumInactivityDays: { type: integer, minimum: 1, maximum: 365 }
+    WorkflowUpdateInput:
+      type: object
+      additionalProperties: false
+      required: [name, status, minimumInactivityDays]
+      properties:
+        name: { type: string, minLength: 1, maxLength: 100 }
+        status: { type: string, enum: [active, paused, disabled] }
+        minimumInactivityDays: { type: integer, minimum: 1, maximum: 365 }
+    WorkflowRunInput:
+      type: object
+      additionalProperties: false
+      required: [opportunityId]
+      properties:
+        opportunityId: { type: string, minLength: 1, maxLength: 100 }
+    WorkflowRunStep:
+      type: object
+      required: [id, sequence, label, agent, status, detail, timestamp]
+      properties:
+        id: { type: string }
+        sequence: { type: integer }
+        label: { type: string }
+        agent: { type: string }
+        status: { type: string }
+        detail: { type: string }
+        timestamp: { type: string }
+    WorkflowRun:
+      type: object
+      required: [id, workflowId, workflowName, workflowVersion, status, synthetic, testRun, correlationId, startedAt, updatedAt, steps]
+      properties:
+        id: { type: string }
+        workflowId: { type: string }
+        workflowName: { type: string }
+        workflowVersion: { type: integer }
+        status: { type: string }
+        synthetic: { type: boolean, enum: [true] }
+        testRun: { type: boolean }
+        opportunityId: { type: ["string", "null"] }
+        opportunityName: { type: ["string", "null"] }
+        agentRunId: { type: ["string", "null"] }
+        approvalId: { type: ["string", "null"] }
+        correlationId: { type: string }
+        error: { type: ["string", "null"] }
+        startedAt: { type: string }
+        updatedAt: { type: string }
+        steps: { type: array, items: { $ref: "#/components/schemas/WorkflowRunStep" } }
+    OperationsSummary:
+      type: object
+      required: [pendingApprovals, atRiskOpportunities, failedWorkflowRuns, failedWebhookEvents, activeWorkflows]
+      properties:
+        pendingApprovals: { type: integer }
+        atRiskOpportunities: { type: integer }
+        failedWorkflowRuns: { type: integer }
+        failedWebhookEvents: { type: integer }
+        activeWorkflows: { type: integer }
+    OperationsWorkspace:
+      type: object
+      required: [agents, workflows, runs, summary]
+      properties:
+        agents: { type: array, items: { $ref: "#/components/schemas/AgentConfiguration" } }
+        workflows: { type: array, items: { $ref: "#/components/schemas/WorkflowDefinition" } }
+        runs: { type: array, items: { $ref: "#/components/schemas/WorkflowRun" } }
+        summary: { $ref: "#/components/schemas/OperationsSummary" }
+    Workspace:
+      type: object
+      required: [demoAsOf, tenantName, authenticated, canApprove, userName, demoPersona, settings, dashboard, leads, opportunities, runs, approvals, audit, toolExecutions, evaluations]
+      properties:
+        demoAsOf: { type: string }
+        tenantName: { type: string }
+        authenticated: { type: boolean }
+        canApprove: { type: boolean }
+        userName: { type: string }
+        demoPersona:
+          type: ["string", "null"]
+          enum: [sales-rep, sales-manager, null]
+        settings: { $ref: "#/components/schemas/Settings" }
+        dashboard: { $ref: "#/components/schemas/Dashboard" }
+        leads: { type: array, items: { $ref: "#/components/schemas/Lead" } }
+        opportunities: { type: array, items: { $ref: "#/components/schemas/Opportunity" } }
+        runs: { type: array, items: { $ref: "#/components/schemas/Run" } }
+        approvals: { type: array, items: { $ref: "#/components/schemas/Approval" } }
+        audit: { type: array, items: { $ref: "#/components/schemas/AuditEvent" } }
+        toolExecutions: { type: array, items: { $ref: "#/components/schemas/ToolExecution" } }
+        evaluations: { type: array, items: { $ref: "#/components/schemas/Evaluation" } }
