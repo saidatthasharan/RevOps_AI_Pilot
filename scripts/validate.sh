@@ -47,6 +47,12 @@ step "8. Script syntax"
 check bash -n scripts/run-migration.sh
 check bash -n scripts/verify-origin-auth.sh
 
+step "9. CI regression checks"
+check python3 scripts/test_ci_dependencies.py
+if command -v detect-secrets >/dev/null; then
+  check python3 scripts/test_check_secrets.py
+else echo "SKIP: detect-secrets not installed (pip install -r requirements-ci.txt)"; fi
+
 echo
 if [[ $FAIL -eq 0 ]]; then echo "ALL CHECKS PASSED"; else echo "SOME CHECKS FAILED"; fi
 exit $FAIL

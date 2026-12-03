@@ -19,5 +19,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install checkov detect-secrets
+      # Exact versions of every package (Checkov, detect-secrets, cryptography and their dependencies).
+      - run: pip install --no-deps -r requirements-ci.txt
       - run: scripts/validate.sh
