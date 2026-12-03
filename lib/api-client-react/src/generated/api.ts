@@ -76,26 +76,6 @@ type AwaitedInput<T> = PromiseLike<T> | T;
 type SecondParameter<T extends (...args: never) => unknown> = Parameters<T>[1];
 
 
-const getHeaders = (...sources: (RequestInit['headers'] | Record<string, string | number | boolean | bigint | readonly string[] | undefined>)[]) => {
-  const seen = new Set<string>();
-  const layers: [string, string | readonly string[]][][] = [];
-  for (const source of sources.reverse()) {
-    if (!source) continue;
-    const entries = source instanceof Headers
-      ? source.entries()
-      : Symbol.iterator in source
-        ? Array.from(source as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string])
-        : Object.entries<string | number | boolean | bigint | readonly string[] | undefined>(source);
-    const layer: [string, string | readonly string[]][] = [];
-    for (const [name, value] of entries) {
-      if (value !== undefined && !seen.has(name.toLowerCase())) layer.push([name, typeof value === 'object' ? value : String(value)]);
-    }
-    for (const [name] of layer) seen.add(name.toLowerCase());
-    layers.push(layer);
-  }
-  return Object.fromEntries(layers.reverse().flat()) as Extract<RequestInit['headers'], Record<string, unknown>>;
-};
-
 
 const withQueryKey = <T extends object, K>(query: T, queryKey: K): T & { queryKey: K } => {
   const result = { queryKey } as T & { queryKey: K };
@@ -188,6 +168,7 @@ export function useHealthCheck<TData = Awaited<ReturnType<typeof healthCheck>>, 
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof healthCheck>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+
 export function useHealthCheck<TData = Awaited<ReturnType<typeof healthCheck>>, TError = ErrorType<unknown>>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof healthCheck>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
  , queryClient?: QueryClient
@@ -216,11 +197,25 @@ export const getSelectDemoPersonaUrl = () => {
 
 export const selectDemoPersona = async (demoPersonaInput: DemoPersonaInput, options?: Parameters<typeof customFetch>[1]): Promise<DemoPersonaResponse> => {
 
-  return customFetch<DemoPersonaResponse>(getSelectDemoPersonaUrl(),
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<DemoPersonaResponse>(getSelectDemoPersonaUrl(),
   {
     ...options,
     method: 'POST',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
     body: JSON.stringify(demoPersonaInput)
   }
 );}
@@ -350,6 +345,7 @@ export function useGetIntegrations<TData = Awaited<ReturnType<typeof getIntegrat
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getIntegrations>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+
 export function useGetIntegrations<TData = Awaited<ReturnType<typeof getIntegrations>>, TError = ErrorType<unknown>>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getIntegrations>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
  , queryClient?: QueryClient
@@ -378,11 +374,25 @@ export const getSaveMyMarkSetupUrl = () => {
 
 export const saveMyMarkSetup = async (myMarkSetupInput: MyMarkSetupInput, options?: Parameters<typeof customFetch>[1]): Promise<MyMarkSetup> => {
 
-  return customFetch<MyMarkSetup>(getSaveMyMarkSetupUrl(),
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<MyMarkSetup>(getSaveMyMarkSetupUrl(),
   {
     ...options,
     method: 'PATCH',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
     body: JSON.stringify(myMarkSetupInput)
   }
 );}
@@ -447,11 +457,25 @@ export const getUpdateIntegrationUrl = (connectorId: string,) => {
 export const updateIntegration = async (connectorId: string,
     integrationConfigInput: IntegrationConfigInput, options?: Parameters<typeof customFetch>[1]): Promise<IntegrationConfig> => {
 
-  return customFetch<IntegrationConfig>(getUpdateIntegrationUrl(connectorId),
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<IntegrationConfig>(getUpdateIntegrationUrl(connectorId),
   {
     ...options,
     method: 'PATCH',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
     body: JSON.stringify(integrationConfigInput)
   }
 );}
@@ -583,11 +607,25 @@ export const getCreateIntegrationActionUrl = () => {
 
 export const createIntegrationAction = async (integrationActionInput: IntegrationActionInput, options?: Parameters<typeof customFetch>[1]): Promise<IntegrationAction> => {
 
-  return customFetch<IntegrationAction>(getCreateIntegrationActionUrl(),
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<IntegrationAction>(getCreateIntegrationActionUrl(),
   {
     ...options,
     method: 'POST',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
     body: JSON.stringify(integrationActionInput)
   }
 );}
@@ -652,11 +690,25 @@ export const getDecideIntegrationActionUrl = (id: string,) => {
 export const decideIntegrationAction = async (id: string,
     integrationActionDecision: IntegrationActionDecision, options?: Parameters<typeof customFetch>[1]): Promise<IntegrationAction> => {
 
-  return customFetch<IntegrationAction>(getDecideIntegrationActionUrl(id),
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<IntegrationAction>(getDecideIntegrationActionUrl(id),
   {
     ...options,
     method: 'POST',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
     body: JSON.stringify(integrationActionDecision)
   }
 );}
@@ -788,11 +840,25 @@ export const getUpdateBusinessConfigUrl = () => {
 
 export const updateBusinessConfig = async (businessConfigInput: BusinessConfigInput, options?: Parameters<typeof customFetch>[1]): Promise<BusinessConfig> => {
 
-  return customFetch<BusinessConfig>(getUpdateBusinessConfigUrl(),
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<BusinessConfig>(getUpdateBusinessConfigUrl(),
   {
     ...options,
     method: 'PATCH',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
     body: JSON.stringify(businessConfigInput)
   }
 );}
@@ -856,11 +922,25 @@ export const getStartJiraOAuthUrl = () => {
 
 export const startJiraOAuth = async (jiraOAuthStartInput: JiraOAuthStartInput, options?: Parameters<typeof customFetch>[1]): Promise<JiraOAuthStartResult> => {
 
-  return customFetch<JiraOAuthStartResult>(getStartJiraOAuthUrl(),
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<JiraOAuthStartResult>(getStartJiraOAuthUrl(),
   {
     ...options,
     method: 'POST',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
     body: JSON.stringify(jiraOAuthStartInput)
   }
 );}
@@ -990,6 +1070,7 @@ export function useGetJiraConnection<TData = Awaited<ReturnType<typeof getJiraCo
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getJiraConnection>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+
 export function useGetJiraConnection<TData = Awaited<ReturnType<typeof getJiraConnection>>, TError = ErrorType<unknown>>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getJiraConnection>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
  , queryClient?: QueryClient
@@ -1152,6 +1233,7 @@ export function useListJiraActions<TData = Awaited<ReturnType<typeof listJiraAct
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listJiraActions>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+
 export function useListJiraActions<TData = Awaited<ReturnType<typeof listJiraActions>>, TError = ErrorType<unknown>>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listJiraActions>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
  , queryClient?: QueryClient
@@ -1180,11 +1262,25 @@ export const getCreateJiraActionUrl = () => {
 
 export const createJiraAction = async (jiraIssueInput: JiraIssueInput, options?: Parameters<typeof customFetch>[1]): Promise<JiraAction> => {
 
-  return customFetch<JiraAction>(getCreateJiraActionUrl(),
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<JiraAction>(getCreateJiraActionUrl(),
   {
     ...options,
     method: 'POST',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
     body: JSON.stringify(jiraIssueInput)
   }
 );}
@@ -1249,11 +1345,25 @@ export const getApproveJiraActionUrl = (id: string,) => {
 export const approveJiraAction = async (id: string,
     jiraActionApprovalInput: JiraActionApprovalInput, options?: Parameters<typeof customFetch>[1]): Promise<JiraAction> => {
 
-  return customFetch<JiraAction>(getApproveJiraActionUrl(id),
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<JiraAction>(getApproveJiraActionUrl(id),
   {
     ...options,
     method: 'POST',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
     body: JSON.stringify(jiraActionApprovalInput)
   }
 );}
@@ -1318,11 +1428,25 @@ export const getRetryJiraActionUrl = (id: string,) => {
 export const retryJiraAction = async (id: string,
     jiraActionApprovalInput: JiraActionApprovalInput, options?: Parameters<typeof customFetch>[1]): Promise<JiraAction> => {
 
-  return customFetch<JiraAction>(getRetryJiraActionUrl(id),
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<JiraAction>(getRetryJiraActionUrl(id),
   {
     ...options,
     method: 'POST',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
     body: JSON.stringify(jiraActionApprovalInput)
   }
 );}
@@ -1452,6 +1576,7 @@ export function useGetWorkspace<TData = Awaited<ReturnType<typeof getWorkspace>>
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getWorkspace>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+
 export function useGetWorkspace<TData = Awaited<ReturnType<typeof getWorkspace>>, TError = ErrorType<unknown>>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getWorkspace>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
  , queryClient?: QueryClient
@@ -1617,11 +1742,25 @@ export const getDecideApprovalUrl = (id: string,) => {
 export const decideApproval = async (id: string,
     approvalDecision: ApprovalDecision, options?: Parameters<typeof customFetch>[1]): Promise<Approval> => {
 
-  return customFetch<Approval>(getDecideApprovalUrl(id),
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<Approval>(getDecideApprovalUrl(id),
   {
     ...options,
     method: 'POST',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
     body: JSON.stringify(approvalDecision)
   }
 );}
@@ -1753,11 +1892,25 @@ export const getUpdateSettingsUrl = () => {
 
 export const updateSettings = async (settingsInput: SettingsInput, options?: Parameters<typeof customFetch>[1]): Promise<Settings> => {
 
-  return customFetch<Settings>(getUpdateSettingsUrl(),
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<Settings>(getUpdateSettingsUrl(),
   {
     ...options,
     method: 'PATCH',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
     body: JSON.stringify(settingsInput)
   }
 );}
@@ -1955,6 +2108,7 @@ export function useGetOperationsWorkspace<TData = Awaited<ReturnType<typeof getO
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getOperationsWorkspace>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+
 export function useGetOperationsWorkspace<TData = Awaited<ReturnType<typeof getOperationsWorkspace>>, TError = ErrorType<unknown>>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getOperationsWorkspace>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
  , queryClient?: QueryClient
@@ -1984,11 +2138,25 @@ export const getUpdateAgentConfigurationUrl = (agentId: string,) => {
 export const updateAgentConfiguration = async (agentId: string,
     agentConfigurationInput: AgentConfigurationInput, options?: Parameters<typeof customFetch>[1]): Promise<AgentConfiguration> => {
 
-  return customFetch<AgentConfiguration>(getUpdateAgentConfigurationUrl(agentId),
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<AgentConfiguration>(getUpdateAgentConfigurationUrl(agentId),
   {
     ...options,
     method: 'PATCH',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
     body: JSON.stringify(agentConfigurationInput)
   }
 );}
@@ -2052,11 +2220,25 @@ export const getCreateWorkflowDefinitionUrl = () => {
 
 export const createWorkflowDefinition = async (workflowCreateInput: WorkflowCreateInput, options?: Parameters<typeof customFetch>[1]): Promise<WorkflowDefinition> => {
 
-  return customFetch<WorkflowDefinition>(getCreateWorkflowDefinitionUrl(),
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<WorkflowDefinition>(getCreateWorkflowDefinitionUrl(),
   {
     ...options,
     method: 'POST',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
     body: JSON.stringify(workflowCreateInput)
   }
 );}
@@ -2121,11 +2303,25 @@ export const getUpdateWorkflowDefinitionUrl = (workflowId: string,) => {
 export const updateWorkflowDefinition = async (workflowId: string,
     workflowUpdateInput: WorkflowUpdateInput, options?: Parameters<typeof customFetch>[1]): Promise<WorkflowDefinition> => {
 
-  return customFetch<WorkflowDefinition>(getUpdateWorkflowDefinitionUrl(workflowId),
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<WorkflowDefinition>(getUpdateWorkflowDefinitionUrl(workflowId),
   {
     ...options,
     method: 'PATCH',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
     body: JSON.stringify(workflowUpdateInput)
   }
 );}
@@ -2190,11 +2386,25 @@ export const getTestWorkflowDefinitionUrl = (workflowId: string,) => {
 export const testWorkflowDefinition = async (workflowId: string,
     workflowRunInput: WorkflowRunInput, options?: Parameters<typeof customFetch>[1]): Promise<WorkflowRun> => {
 
-  return customFetch<WorkflowRun>(getTestWorkflowDefinitionUrl(workflowId),
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<WorkflowRun>(getTestWorkflowDefinitionUrl(workflowId),
   {
     ...options,
     method: 'POST',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
     body: JSON.stringify(workflowRunInput)
   }
 );}
@@ -2259,11 +2469,25 @@ export const getRunWorkflowDefinitionUrl = (workflowId: string,) => {
 export const runWorkflowDefinition = async (workflowId: string,
     workflowRunInput: WorkflowRunInput, options?: Parameters<typeof customFetch>[1]): Promise<WorkflowRun> => {
 
-  return customFetch<WorkflowRun>(getRunWorkflowDefinitionUrl(workflowId),
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<WorkflowRun>(getRunWorkflowDefinitionUrl(workflowId),
   {
     ...options,
     method: 'POST',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
     body: JSON.stringify(workflowRunInput)
   }
 );}

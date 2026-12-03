@@ -516,3 +516,4 @@ export function verifyWebhookSignature(rawBody: string | Buffer, signature: stri
   const provided = Buffer.from(signature, "hex");
   return expected.length === provided.length && timingSafeEqual(expected, provided);
 }
+

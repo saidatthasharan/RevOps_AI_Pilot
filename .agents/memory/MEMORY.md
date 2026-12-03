@@ -1,0 +1,1 @@
+- [Approval integrity](approval-integrity.md) — canonicalise action keys before hashing because PostgreSQL JSONB reorders them.

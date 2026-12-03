@@ -24,18 +24,14 @@ export const SelectDemoPersonaResponse = zod.object({
 })
 
 
-export const getIntegrationsResponseConnectorsItemFieldMappingsItemSourceFieldMin = 1;
 export const getIntegrationsResponseConnectorsItemFieldMappingsItemSourceFieldMax = 120;
 
-export const getIntegrationsResponseConnectorsItemFieldMappingsItemTargetFieldMin = 1;
 export const getIntegrationsResponseConnectorsItemFieldMappingsItemTargetFieldMax = 120;
 
 export const getIntegrationsResponseConnectorsItemFieldMappingsMax = 40;
 
-export const getIntegrationsResponseProviderSetupsItemFieldMappingsItemSourceFieldMin = 1;
 export const getIntegrationsResponseProviderSetupsItemFieldMappingsItemSourceFieldMax = 120;
 
-export const getIntegrationsResponseProviderSetupsItemFieldMappingsItemTargetFieldMin = 1;
 export const getIntegrationsResponseProviderSetupsItemFieldMappingsItemTargetFieldMax = 120;
 
 export const getIntegrationsResponseProviderSetupsItemFieldMappingsMax = 40;
@@ -61,8 +57,8 @@ export const GetIntegrationsResponse = zod.object({
   "disabledInDemo": zod.boolean()
 })),
   "fieldMappings": zod.array(zod.object({
-  "sourceField": zod.string().min(getIntegrationsResponseConnectorsItemFieldMappingsItemSourceFieldMin).max(getIntegrationsResponseConnectorsItemFieldMappingsItemSourceFieldMax),
-  "targetField": zod.string().min(getIntegrationsResponseConnectorsItemFieldMappingsItemTargetFieldMin).max(getIntegrationsResponseConnectorsItemFieldMappingsItemTargetFieldMax)
+  "sourceField": zod.string().min(1).max(getIntegrationsResponseConnectorsItemFieldMappingsItemSourceFieldMax),
+  "targetField": zod.string().min(1).max(getIntegrationsResponseConnectorsItemFieldMappingsItemTargetFieldMax)
 })).max(getIntegrationsResponseConnectorsItemFieldMappingsMax),
   "setupRequirements": zod.array(zod.string()),
   "requiredScopes": zod.array(zod.string()),
@@ -158,8 +154,8 @@ export const GetIntegrationsResponse = zod.object({
   "scopes": zod.array(zod.string()),
   "eventSubscriptions": zod.array(zod.string()),
   "fieldMappings": zod.array(zod.object({
-  "sourceField": zod.string().min(getIntegrationsResponseProviderSetupsItemFieldMappingsItemSourceFieldMin).max(getIntegrationsResponseProviderSetupsItemFieldMappingsItemSourceFieldMax),
-  "targetField": zod.string().min(getIntegrationsResponseProviderSetupsItemFieldMappingsItemTargetFieldMin).max(getIntegrationsResponseProviderSetupsItemFieldMappingsItemTargetFieldMax)
+  "sourceField": zod.string().min(1).max(getIntegrationsResponseProviderSetupsItemFieldMappingsItemSourceFieldMax),
+  "targetField": zod.string().min(1).max(getIntegrationsResponseProviderSetupsItemFieldMappingsItemTargetFieldMax)
 })).max(getIntegrationsResponseProviderSetupsItemFieldMappingsMax),
   "enabled": zod.boolean(),
   "connectionStatus": zod.enum(['scaffolded', 'credentials_required', 'connected', 'live_verified', 'error', 'disconnected']),
@@ -198,10 +194,8 @@ export const saveMyMarkSetupBodyScopesMax = 6;
 
 export const saveMyMarkSetupBodyEventSubscriptionsMax = 5;
 
-export const saveMyMarkSetupBodyFieldMappingsItemSourceFieldMin = 1;
 export const saveMyMarkSetupBodyFieldMappingsItemSourceFieldMax = 120;
 
-export const saveMyMarkSetupBodyFieldMappingsItemTargetFieldMin = 1;
 export const saveMyMarkSetupBodyFieldMappingsItemTargetFieldMax = 120;
 
 export const saveMyMarkSetupBodyFieldMappingsMax = 40;
@@ -214,15 +208,13 @@ export const SaveMyMarkSetupBody = zod.object({
   "scopes": zod.array(zod.enum(['projects:read', 'tasks:read', 'commitments:read', 'customers:read', 'orders:read', 'work_items:create'])).max(saveMyMarkSetupBodyScopesMax),
   "eventSubscriptions": zod.array(zod.enum(['project.updated', 'task.updated', 'commitment.updated', 'customer.updated', 'order.status_changed'])).max(saveMyMarkSetupBodyEventSubscriptionsMax),
   "fieldMappings": zod.array(zod.object({
-  "sourceField": zod.string().min(saveMyMarkSetupBodyFieldMappingsItemSourceFieldMin).max(saveMyMarkSetupBodyFieldMappingsItemSourceFieldMax),
-  "targetField": zod.string().min(saveMyMarkSetupBodyFieldMappingsItemTargetFieldMin).max(saveMyMarkSetupBodyFieldMappingsItemTargetFieldMax)
+  "sourceField": zod.string().min(1).max(saveMyMarkSetupBodyFieldMappingsItemSourceFieldMax),
+  "targetField": zod.string().min(1).max(saveMyMarkSetupBodyFieldMappingsItemTargetFieldMax)
 })).max(saveMyMarkSetupBodyFieldMappingsMax)
 })
 
-export const saveMyMarkSetupResponseFieldMappingsItemSourceFieldMin = 1;
 export const saveMyMarkSetupResponseFieldMappingsItemSourceFieldMax = 120;
 
-export const saveMyMarkSetupResponseFieldMappingsItemTargetFieldMin = 1;
 export const saveMyMarkSetupResponseFieldMappingsItemTargetFieldMax = 120;
 
 export const saveMyMarkSetupResponseFieldMappingsMax = 40;
@@ -236,8 +228,8 @@ export const SaveMyMarkSetupResponse = zod.object({
   "scopes": zod.array(zod.string()),
   "eventSubscriptions": zod.array(zod.string()),
   "fieldMappings": zod.array(zod.object({
-  "sourceField": zod.string().min(saveMyMarkSetupResponseFieldMappingsItemSourceFieldMin).max(saveMyMarkSetupResponseFieldMappingsItemSourceFieldMax),
-  "targetField": zod.string().min(saveMyMarkSetupResponseFieldMappingsItemTargetFieldMin).max(saveMyMarkSetupResponseFieldMappingsItemTargetFieldMax)
+  "sourceField": zod.string().min(1).max(saveMyMarkSetupResponseFieldMappingsItemSourceFieldMax),
+  "targetField": zod.string().min(1).max(saveMyMarkSetupResponseFieldMappingsItemTargetFieldMax)
 })).max(saveMyMarkSetupResponseFieldMappingsMax),
   "enabled": zod.boolean(),
   "connectionStatus": zod.enum(['scaffolded', 'credentials_required', 'connected', 'live_verified', 'error', 'disconnected']),
@@ -255,10 +247,8 @@ export const UpdateIntegrationParams = zod.object({
   "connectorId": zod.coerce.string()
 })
 
-export const updateIntegrationBodyFieldMappingsItemSourceFieldMin = 1;
 export const updateIntegrationBodyFieldMappingsItemSourceFieldMax = 120;
 
-export const updateIntegrationBodyFieldMappingsItemTargetFieldMin = 1;
 export const updateIntegrationBodyFieldMappingsItemTargetFieldMax = 120;
 
 export const updateIntegrationBodyFieldMappingsMax = 40;
@@ -273,15 +263,13 @@ export const UpdateIntegrationBody = zod.object({
   "workflows": zod.array(zod.string()),
   "simulateFailure": zod.boolean(),
   "fieldMappings": zod.array(zod.object({
-  "sourceField": zod.string().min(updateIntegrationBodyFieldMappingsItemSourceFieldMin).max(updateIntegrationBodyFieldMappingsItemSourceFieldMax),
-  "targetField": zod.string().min(updateIntegrationBodyFieldMappingsItemTargetFieldMin).max(updateIntegrationBodyFieldMappingsItemTargetFieldMax)
+  "sourceField": zod.string().min(1).max(updateIntegrationBodyFieldMappingsItemSourceFieldMax),
+  "targetField": zod.string().min(1).max(updateIntegrationBodyFieldMappingsItemTargetFieldMax)
 })).max(updateIntegrationBodyFieldMappingsMax).optional()
 })
 
-export const updateIntegrationResponseFieldMappingsItemSourceFieldMin = 1;
 export const updateIntegrationResponseFieldMappingsItemSourceFieldMax = 120;
 
-export const updateIntegrationResponseFieldMappingsItemTargetFieldMin = 1;
 export const updateIntegrationResponseFieldMappingsItemTargetFieldMax = 120;
 
 export const updateIntegrationResponseFieldMappingsMax = 40;
@@ -297,8 +285,8 @@ export const UpdateIntegrationResponse = zod.object({
   "workflows": zod.array(zod.string()),
   "simulateFailure": zod.boolean(),
   "fieldMappings": zod.array(zod.object({
-  "sourceField": zod.string().min(updateIntegrationResponseFieldMappingsItemSourceFieldMin).max(updateIntegrationResponseFieldMappingsItemSourceFieldMax),
-  "targetField": zod.string().min(updateIntegrationResponseFieldMappingsItemTargetFieldMin).max(updateIntegrationResponseFieldMappingsItemTargetFieldMax)
+  "sourceField": zod.string().min(1).max(updateIntegrationResponseFieldMappingsItemSourceFieldMax),
+  "targetField": zod.string().min(1).max(updateIntegrationResponseFieldMappingsItemTargetFieldMax)
 })).max(updateIntegrationResponseFieldMappingsMax)
 })
 
@@ -442,35 +430,30 @@ export const RetryIntegrationActionResponse = zod.object({
 })
 
 
-export const updateBusinessConfigBodyIndustryMin = 1;
 export const updateBusinessConfigBodyIndustryMax = 100;
 
-export const updateBusinessConfigBodyUsageLimitsActiveUsersMin = 1;
 export const updateBusinessConfigBodyUsageLimitsActiveUsersMax = 100000;
 
-export const updateBusinessConfigBodyUsageLimitsActiveWorkflowsMin = 1;
 export const updateBusinessConfigBodyUsageLimitsActiveWorkflowsMax = 10000;
 
-export const updateBusinessConfigBodyUsageLimitsMonthlyRunsMin = 1;
 export const updateBusinessConfigBodyUsageLimitsMonthlyRunsMax = 10000000;
 
-export const updateBusinessConfigBodyPlanNameMin = 1;
 export const updateBusinessConfigBodyPlanNameMax = 80;
 
 
 
 export const UpdateBusinessConfigBody = zod.object({
-  "industry": zod.string().min(updateBusinessConfigBodyIndustryMin).max(updateBusinessConfigBodyIndustryMax),
+  "industry": zod.string().min(1).max(updateBusinessConfigBodyIndustryMax),
   "modules": zod.array(zod.string()),
   "planEntitlements": zod.array(zod.string()),
   "workflows": zod.array(zod.string()),
   "userRoles": zod.array(zod.string()),
   "usageLimits": zod.object({
-  "activeUsers": zod.int().min(updateBusinessConfigBodyUsageLimitsActiveUsersMin).max(updateBusinessConfigBodyUsageLimitsActiveUsersMax),
-  "activeWorkflows": zod.int().min(updateBusinessConfigBodyUsageLimitsActiveWorkflowsMin).max(updateBusinessConfigBodyUsageLimitsActiveWorkflowsMax),
-  "monthlyRuns": zod.int().min(updateBusinessConfigBodyUsageLimitsMonthlyRunsMin).max(updateBusinessConfigBodyUsageLimitsMonthlyRunsMax)
+  "activeUsers": zod.int().min(1).max(updateBusinessConfigBodyUsageLimitsActiveUsersMax),
+  "activeWorkflows": zod.int().min(1).max(updateBusinessConfigBodyUsageLimitsActiveWorkflowsMax),
+  "monthlyRuns": zod.int().min(1).max(updateBusinessConfigBodyUsageLimitsMonthlyRunsMax)
 }),
-  "planName": zod.string().min(updateBusinessConfigBodyPlanNameMin).max(updateBusinessConfigBodyPlanNameMax),
+  "planName": zod.string().min(1).max(updateBusinessConfigBodyPlanNameMax),
   "packagingDimensions": zod.array(zod.string())
 })
 
@@ -547,7 +530,7 @@ export const ListJiraActionsResponse = zod.object({
   "correlationId": zod.string().nullable(),
   "attempts": zod.int(),
   "retryAfterAt": zod.coerce.date().nullable(),
-  "attemptHistory": zod.array(zod.looseObject({
+  "attemptHistory": zod.array(zod.object({
   "attemptNumber": zod.int().optional(),
   "status": zod.string().optional(),
   "httpStatus": zod.int().nullish(),
@@ -560,14 +543,11 @@ export const ListJiraActionsResponse = zod.object({
 })
 
 
-export const createJiraActionBodyProjectKeyMin = 1;
 export const createJiraActionBodyProjectKeyMax = 20;
 
-export const createJiraActionBodyIssueTypeMin = 1;
 export const createJiraActionBodyIssueTypeMax = 80;
 
 export const createJiraActionBodyIssueKeyRegExp = new RegExp('^[A-Z][A-Z0-9_]*-\\d+$');
-export const createJiraActionBodySummaryMin = 1;
 export const createJiraActionBodySummaryMax = 255;
 
 export const createJiraActionBodyDescriptionMax = 10000;
@@ -576,10 +556,10 @@ export const createJiraActionBodyDescriptionMax = 10000;
 
 export const CreateJiraActionBody = zod.object({
   "operation": zod.enum(['create', 'update']),
-  "projectKey": zod.string().min(createJiraActionBodyProjectKeyMin).max(createJiraActionBodyProjectKeyMax).optional(),
-  "issueType": zod.string().min(createJiraActionBodyIssueTypeMin).max(createJiraActionBodyIssueTypeMax).optional(),
+  "projectKey": zod.string().min(1).max(createJiraActionBodyProjectKeyMax).optional(),
+  "issueType": zod.string().min(1).max(createJiraActionBodyIssueTypeMax).optional(),
   "issueKey": zod.string().regex(createJiraActionBodyIssueKeyRegExp).optional(),
-  "summary": zod.string().min(createJiraActionBodySummaryMin).max(createJiraActionBodySummaryMax),
+  "summary": zod.string().min(1).max(createJiraActionBodySummaryMax),
   "description": zod.string().max(createJiraActionBodyDescriptionMax)
 })
 
@@ -606,7 +586,7 @@ export const CreateJiraActionResponse = zod.object({
   "correlationId": zod.string().nullable(),
   "attempts": zod.int(),
   "retryAfterAt": zod.coerce.date().nullable(),
-  "attemptHistory": zod.array(zod.looseObject({
+  "attemptHistory": zod.array(zod.object({
   "attemptNumber": zod.int().optional(),
   "status": zod.string().optional(),
   "httpStatus": zod.int().nullish(),
@@ -652,7 +632,7 @@ export const ApproveJiraActionResponse = zod.object({
   "correlationId": zod.string().nullable(),
   "attempts": zod.int(),
   "retryAfterAt": zod.coerce.date().nullable(),
-  "attemptHistory": zod.array(zod.looseObject({
+  "attemptHistory": zod.array(zod.object({
   "attemptNumber": zod.int().optional(),
   "status": zod.string().optional(),
   "httpStatus": zod.int().nullish(),
@@ -698,7 +678,7 @@ export const RetryJiraActionResponse = zod.object({
   "correlationId": zod.string().nullable(),
   "attempts": zod.int(),
   "retryAfterAt": zod.coerce.date().nullable(),
-  "attemptHistory": zod.array(zod.looseObject({
+  "attemptHistory": zod.array(zod.object({
   "attemptNumber": zod.int().optional(),
   "status": zod.string().optional(),
   "httpStatus": zod.int().nullish(),
@@ -1141,18 +1121,16 @@ export const UpdateAgentConfigurationResponse = zod.object({
 })
 
 
-export const createWorkflowDefinitionBodyNameMin = 1;
 export const createWorkflowDefinitionBodyNameMax = 100;
 
-export const createWorkflowDefinitionBodyMinimumInactivityDaysMin = 1;
 export const createWorkflowDefinitionBodyMinimumInactivityDaysMax = 365;
 
 
 
 export const CreateWorkflowDefinitionBody = zod.object({
-  "name": zod.string().min(createWorkflowDefinitionBodyNameMin).max(createWorkflowDefinitionBodyNameMax),
+  "name": zod.string().min(1).max(createWorkflowDefinitionBodyNameMax),
   "templateId": zod.enum(['stalled-opportunity-recovery']),
-  "minimumInactivityDays": zod.int().min(createWorkflowDefinitionBodyMinimumInactivityDaysMin).max(createWorkflowDefinitionBodyMinimumInactivityDaysMax)
+  "minimumInactivityDays": zod.int().min(1).max(createWorkflowDefinitionBodyMinimumInactivityDaysMax)
 })
 
 export const CreateWorkflowDefinitionResponse = zod.object({
@@ -1181,18 +1159,16 @@ export const UpdateWorkflowDefinitionParams = zod.object({
   "workflowId": zod.coerce.string()
 })
 
-export const updateWorkflowDefinitionBodyNameMin = 1;
 export const updateWorkflowDefinitionBodyNameMax = 100;
 
-export const updateWorkflowDefinitionBodyMinimumInactivityDaysMin = 1;
 export const updateWorkflowDefinitionBodyMinimumInactivityDaysMax = 365;
 
 
 
 export const UpdateWorkflowDefinitionBody = zod.object({
-  "name": zod.string().min(updateWorkflowDefinitionBodyNameMin).max(updateWorkflowDefinitionBodyNameMax),
+  "name": zod.string().min(1).max(updateWorkflowDefinitionBodyNameMax),
   "status": zod.enum(['active', 'paused', 'disabled']),
-  "minimumInactivityDays": zod.int().min(updateWorkflowDefinitionBodyMinimumInactivityDaysMin).max(updateWorkflowDefinitionBodyMinimumInactivityDaysMax)
+  "minimumInactivityDays": zod.int().min(1).max(updateWorkflowDefinitionBodyMinimumInactivityDaysMax)
 })
 
 export const UpdateWorkflowDefinitionResponse = zod.object({
@@ -1221,13 +1197,12 @@ export const TestWorkflowDefinitionParams = zod.object({
   "workflowId": zod.coerce.string()
 })
 
-export const testWorkflowDefinitionBodyOpportunityIdMin = 1;
 export const testWorkflowDefinitionBodyOpportunityIdMax = 100;
 
 
 
 export const TestWorkflowDefinitionBody = zod.object({
-  "opportunityId": zod.string().min(testWorkflowDefinitionBodyOpportunityIdMin).max(testWorkflowDefinitionBodyOpportunityIdMax)
+  "opportunityId": zod.string().min(1).max(testWorkflowDefinitionBodyOpportunityIdMax)
 })
 
 export const TestWorkflowDefinitionResponse = zod.object({
@@ -1262,13 +1237,12 @@ export const RunWorkflowDefinitionParams = zod.object({
   "workflowId": zod.coerce.string()
 })
 
-export const runWorkflowDefinitionBodyOpportunityIdMin = 1;
 export const runWorkflowDefinitionBodyOpportunityIdMax = 100;
 
 
 
 export const RunWorkflowDefinitionBody = zod.object({
-  "opportunityId": zod.string().min(runWorkflowDefinitionBodyOpportunityIdMin).max(runWorkflowDefinitionBodyOpportunityIdMax)
+  "opportunityId": zod.string().min(1).max(runWorkflowDefinitionBodyOpportunityIdMax)
 })
 
 export const RunWorkflowDefinitionResponse = zod.object({

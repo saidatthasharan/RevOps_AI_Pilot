@@ -1,0 +1,994 @@
+# REV PILOT AI — FULL PRODUCT RESET
+## Enterprise Work Orchestration Hub | Product, UX, Platform, Integrations, Sandbox & RAG
+
+You are acting as the **Principal Product Architect, Staff Software Engineer, Enterprise UX Designer, Data Architect, AI/RAG Engineer, Integration Architect and QA Lead** for RevPilot AI.
+
+This is not a routine dashboard redesign.
+
+We are transforming RevPilot into a serious enterprise work-orchestration platform that connects business applications, understands operational information, creates and routes work, coordinates execution, tracks outcomes and provides an intelligent interface across an organisation.
+
+You have access to the existing RevPilot Replit project and its current implementation.
+
+Canonical GitHub repository:
+https://github.com/saidatthasharan/RevOps_AI_Pilot
+
+The application currently resides in Replit project:
+93549741-0a39-4355-98f4-4b55088e922e
+
+The existing technical audit and product decision are part of the project context. Read them before making architectural decisions.
+
+**Important:** The earlier audit is a baseline, not proof of the present workspace state. Inspect the latest code, current branch, pending changes and existing agent work before modifying anything. Preserve valid existing implementations.
+
+---
+
+# 1. THE PRODUCT WE ARE BUILDING
+
+RevPilot AI is an **Enterprise Work Orchestration Hub**.
+
+It sits above the organisation's existing applications.
+
+It connects systems such as:
+- IT service management
+- Project and task management
+- CRM and sales operations
+- ERP and business operations
+- Collaboration and communication
+- Knowledge management and document repositories
+
+Employees should be able to initiate work in RevPilot, route it to the appropriate system, coordinate work across departments, monitor progress and receive verified outcomes.
+
+RevPilot is not intended to replace Jira, ServiceNow, ClickUp, Salesforce or an ERP. They remain the systems of record.
+
+RevPilot is the coordination, intelligence, visibility and controlled execution layer.
+
+The product cycle is:
+
+CONNECT → UNDERSTAND → INTAKE → CLASSIFY → ROUTE → APPROVE → EXECUTE → VERIFY → SYNCHRONISE → LEARN.
+
+The existing stalled-opportunity recovery workflow should remain as one workflow template. It must no longer define the entire product.
+
+# 2. FIRST: REDESIGN THE ENTIRE APPLICATION EXPERIENCE
+
+The current interface is visually dull, excessively sparse and feels like an early internal admin dashboard.
+
+Use the supplied screenshot as the reference for what must change.
+
+I want a modern, attractive, premium enterprise application with the engagement and visual appeal of a well-designed consumer product, while retaining the clarity and trustworthiness required for enterprise software.
+
+## Visual direction
+
+Use:
+- Distinctive typography and a coherent design system.
+- A sophisticated colour palette with rich navy/charcoal, violet, indigo, blue and restrained teal/coral accents.
+- Attractive but restrained gradients.
+- Strong visual hierarchy.
+- Well-designed cards, tables, drawers, modals and navigation.
+- Meaningful illustrations and iconography where appropriate.
+- Smooth transitions, hover states and subtle animations.
+- Clear status visualisations.
+- Beautiful activity feeds and timeline components.
+- Responsive layouts for desktop, tablet and mobile.
+
+Take inspiration from the engaging nature of modern social applications: human-centric activity streams, useful notifications, avatars, visual progress, meaningful interactions and a sense of movement.
+
+Do not copy social media layouts or introduce addictive engagement mechanics.
+
+The result must feel like a polished product people enjoy using every day.
+
+## Specific problems to correct
+
+1. Do not keep the dashboard confined to a small narrow central column with massive unused horizontal space.
+2. Optimise the full available viewport.
+3. Make navigation modern, intuitive and visually distinctive.
+4. Avoid repetitive white cards with grey borders everywhere.
+5. Use interactive visualisations that help users understand work, not decorative charts.
+6. Add meaningful loading, empty, success, warning and error states.
+7. Ensure the interface works at common laptop and desktop resolutions.
+8. Ensure mobile layouts are genuinely usable, not simply squeezed desktop pages.
+9. Preserve all real functionality during the redesign.
+10. Every visible control must work.
+
+Apply the design system across the entire RevPilot application, not just the Home page.
+
+# 3. REBUILD THE EMPLOYEE-FACING INFORMATION ARCHITECTURE
+
+The main application must be designed around the work employees need to accomplish.
+
+## Primary navigation
+
+### A. Home
+The main operational home page.
+
+Include:
+- Personal work overview.
+- Open tickets and requests.
+- Active projects and tasks.
+- Overdue work and important deadlines.
+- Pending approvals.
+- Recent cross-system activity.
+- Workflow runs and issues requiring attention.
+- Connected applications.
+- Quick actions.
+- Operational notifications.
+
+Home must immediately demonstrate that RevPilot connects multiple business systems.
+
+### B. Work
+A unified view of work from connected systems.
+
+Allow users to:
+- View tickets and tasks.
+- Filter by system, type, owner, team, project, priority and status.
+- Search across permitted records.
+- Track due dates.
+- Open the original system record.
+- View the latest synchronisation time.
+- See related records across systems.
+
+Do not imply RevPilot owns records that actually belong to external providers.
+
+### C. Requests & Tickets
+
+Allow employees to initiate:
+- IT service requests.
+- Incidents.
+- Access requests.
+- Customer issues.
+- Engineering defects.
+- Facilities requests.
+- Operational support requests.
+- Configurable department-specific requests.
+
+The user should be able to choose the appropriate service destination, fill out a guided request form and submit it.
+
+### D. Projects & Tasks
+
+Allow users to:
+- Create a project or task.
+- Select the destination application.
+- Select workspace, team, project, list or plan.
+- Assign owners.
+- Set priority and due dates.
+- Add descriptions, attachments and relevant context.
+- Track status.
+- View dependencies and linked tickets.
+
+### E. Automations
+
+Expose approved operational workflows.
+
+Users should be able to see:
+- Available automations.
+- Workflow descriptions.
+- Required inputs.
+- Approval requirements.
+- Execution history.
+- Success and failure outcomes.
+
+### F. Integrations
+
+Create a proper employee-facing integrations catalogue.
+
+Employees should be able to discover available applications and understand what the organisation has connected.
+
+Standard users may use authorised capabilities but must not be given unrestricted credential management.
+
+Administrators can configure connections, permissions and consent.
+
+### G. Approvals
+
+A proper approval centre with:
+- Pending decisions.
+- Action details.
+- Source and destination.
+- Risk and permission information.
+- Evidence.
+- Approve/reject functionality.
+- Execution outcome and history.
+
+### H. Knowledge
+
+Permission-aware knowledge discovery across connected applications and documents.
+
+This is where the RAG capabilities will eventually become accessible to employees.
+
+---
+
+# 4. INTEGRATIONS MUST BECOME A CORE PRODUCT FEATURE
+
+Do not create a catalogue containing logos that do nothing.
+
+Build a reusable connector architecture.
+
+Every connector must have an authentication model, capability declaration, tenant-scoped connection, supported entities, permissions, health state, sync state, errors and audit trail.
+
+## Tier 1 — Operational connectors
+
+### Service management and tickets
+
+Prioritise:
+
+1. Jira Service Management Cloud.
+2. ServiceNow.
+3. ManageEngine ServiceDesk Plus.
+4. Freshservice.
+5. Zendesk.
+
+Support, where the provider API permits:
+- Discover service desks and request types.
+- Create requests and incidents.
+- Read tickets.
+- Add comments.
+- Assign tickets.
+- Update status.
+- Read activity and SLA details.
+- Synchronise updates.
+
+Important: Jira Software issues and Jira Service Management requests are not interchangeable. Implement the correct service-management API and user experience.
+
+### Project and task management
+
+Prioritise:
+
+1. ClickUp.
+2. Asana.
+3. Microsoft Planner through Microsoft Graph.
+4. Jira Software.
+5. Monday.com.
+6. Trello.
+
+Support:
+- Workspace discovery.
+- Project/list/plan discovery.
+- Task creation.
+- Task assignment.
+- Priority.
+- Due date.
+- Status transitions.
+- Comments.
+- Task updates.
+- Read-back verification.
+- Progress synchronisation.
+
+### Collaboration
+
+Prioritise:
+- Microsoft Teams.
+- Slack.
+- Outlook.
+- SharePoint.
+- OneDrive.
+- Confluence.
+
+Teams is primarily for collaboration, notifications and approved messages. Microsoft Planner is the project/task destination. Do not treat them as the same product.
+
+### CRM
+
+Add staged support for:
+- Salesforce.
+- HubSpot.
+- Microsoft Dynamics 365 Sales.
+- Zoho CRM.
+
+### ERP
+
+Prepare the connector architecture for:
+- MyMark ERP Ops.
+- SAP S/4HANA.
+- Oracle Fusion.
+- NetSuite.
+
+Begin ERP integrations with approved read-only capabilities. Sensitive writes require additional controls.
+
+The names "Newton" and "Teamsboard" have also been mentioned as desired integrations. Do not invent their provider identities or APIs. Keep them as pending connector discovery entries until their exact products are confirmed.
+
+## Connector status model
+
+Never show an unverified connector as live.
+
+Every tenant/provider instance/action must be classified as:
+
+- Not configured.
+- Administrator connection required.
+- Credentials required.
+- Connected — read test passed.
+- Write verified in sandbox.
+- Live verified.
+- Expired or revoked.
+- Synchronisation degraded.
+- Error.
+- Simulated.
+- Scaffolded.
+
+A logo is not a connection.
+
+A successful OAuth callback alone is not a successful integration.
+
+A live write requires an authenticated request, permitted action, successful creation/update, read-back verification and audit evidence.
+
+## Connector rollout
+
+Do not try to implement every vendor simultaneously.
+
+Build the reusable connector engine first.
+
+Then complete two vertical slices:
+
+1. Jira Service Management — create a service request and read it back.
+2. ClickUp — create a task and read it back.
+
+After those work end-to-end, implement ServiceNow, Planner, Asana and ManageEngine ServiceDesk Plus.
+
+Add further CRM and ERP connectors through the same architecture.
+
+---
+
+# 5. HOME PAGE — CONNECTED APPLICATIONS MUST BE VISIBLE
+
+This is a critical requirement.
+
+The integrations currently feel like a developer/tester-oriented feature.
+
+That must change.
+
+The employee Home page must have a prominent **Connected Applications** section.
+
+Display applications with their actual state.
+
+Example:
+
+| Application | Capability | State |
+|---|---|---|
+| Jira Service Management | Create/track tickets | Connection-dependent |
+| ServiceNow | Incidents and requests | Not configured |
+| ClickUp | Create and track tasks | Connection-dependent |
+| Asana | Projects and tasks | Not configured |
+| Microsoft Planner | Plan tasks | Not configured |
+| Teams | Notifications | Not configured |
+| Salesforce | CRM context | Not configured |
+| HubSpot | CRM context | Not configured |
+| MyMark ERP | Business operations | Setup required |
+
+These are example catalogue entries, not claims that the integrations exist.
+
+Clicking an application must open a useful view:
+- What the integration does.
+- Whether it is connected.
+- Which capabilities are available.
+- Which workspaces or destinations are available.
+- What the user can do.
+- Whether administrator approval is required.
+
+The Integrations page must remain available for browsing applications and administering approved connections.
+
+Developer diagnostics must be relocated to a separate Developer Console.
+
+---
+
+# 6. BUILD A REAL SANDBOX AND UAT ENVIRONMENT
+
+The sandbox is currently missing as a meaningful, separate environment.
+
+Build it as an actual platform capability, not a visual environment switch.
+
+The environment selector must distinguish:
+
+- Development.
+- Integration Sandbox.
+- UAT/Staging.
+- Production.
+
+## Sandbox requirements
+
+The sandbox must have:
+- Isolated test tenant(s).
+- Separate synthetic records.
+- Separate secrets and signing keys.
+- Separate storage namespace.
+- Separate webhook events.
+- Separate execution history.
+- Separate connector test configurations.
+- Safe reset and reseed operations.
+- Test users and roles.
+- Simulation mode.
+- Test run history.
+- Test result summaries.
+
+Prefer separate databases or an equally strong infrastructure boundary for sandbox and production. Do not treat a UI toggle or a different tenant ID alone as sufficient isolation.
+
+If separate database provisioning is not yet available in the current Replit environment, implement an explicitly isolated development/UAT store and document the limitation. Fail closed when the required isolation cannot be established.
+
+## Very important: synthetic data visibility
+
+The current screen shows:
+- "Demo · synthetic data".
+- "No live CRM or email".
+- A visible demo persona selector.
+
+Remove this from the normal production employee experience.
+
+Synthetic data must never appear as genuine customer operational activity.
+
+The normal production experience should not contain:
+- Fake customers.
+- Fake opportunities.
+- Fake tasks.
+- Fake tickets.
+- Fake integration status.
+- Fake workflow executions.
+
+A production organisation with no connected data should see a polished, useful empty state inviting it to connect applications.
+
+The sandbox should be visible only to authorised internal testers and administrators. A small environment marker such as "SANDBOX" is acceptable in the sandbox environment, but do not place synthetic-data labels on every customer record or normal production portal.
+
+Remove selectable demo personas from production.
+
+Use verified identity, role and tenant access instead.
+
+---
+
+# 7. CREATE LARGE, REALISTIC SYNTHETIC UAT DATASETS
+
+We need substantial artificial operational data from different sources to exercise the platform and establish a meaningful RAG corpus.
+
+This is not an instruction to fabricate real customer data.
+
+Generate fictional, internally consistent, relational datasets in the isolated sandbox.
+
+## Data generator
+
+Build a dedicated Synthetic Data Studio for authorised testers.
+
+Provide three generation profiles:
+
+| Profile | Operational records | Knowledge documents |
+|---|---:|---:|
+| Quick | 1,000 | 500 |
+| Standard | 20,000 | 5,000 |
+| Stress | 100,000 | 10,000 |
+
+Provide:
+- Dataset generation.
+- Progress tracking.
+- Pause/cancel where safe.
+- Reset.
+- Reseed.
+- Dataset version.
+- Generated record counts.
+- Source distribution.
+- Validation and consistency checks.
+
+Generation must run in bounded batches using a persistent background job mechanism. Do not create massive datasets in a single blocking HTTP request.
+
+Use deterministic seeds so that the same dataset can be reproduced for regression testing.
+
+## Synthetic business scenarios
+
+Generate interconnected fictional organisations, such as:
+- Acme Revenue Labs.
+- Meridian Technologies.
+- Northstar Logistics.
+- Apex Digital Services.
+- BluePeak Manufacturing.
+
+Generate realistic but fictional:
+- Organisations.
+- Employees.
+- Departments.
+- Teams.
+- Customers.
+- Contacts.
+- Leads.
+- Opportunities.
+- Accounts.
+- Projects.
+- Tasks.
+- Service requests.
+- Incidents.
+- Service tickets.
+- Comments.
+- Work logs.
+- Approvals.
+- Meeting summaries.
+- Change requests.
+- Knowledge articles.
+- Documents.
+- Policies.
+- SOPs.
+- Product specifications.
+- Incident postmortems.
+- Audit events.
+- Workflow executions.
+
+Ensure records are relationally consistent.
+
+For example:
+- Every task belongs to an appropriate project or workstream.
+- Every ticket has a source system and valid requester.
+- Project assignments reference existing users.
+- Comments belong to actual records.
+- Approvals reference valid requested actions.
+- Customer activity refers to the corresponding account.
+- Documents have source metadata and related business entities.
+
+Do not generate random disconnected records just to satisfy a volume target.
+
+## Multi-source corpus
+
+Generate synthetic knowledge documents in different source formats and domains:
+
+- Jira/JSM ticket histories.
+- ServiceNow incident histories.
+- ClickUp and Asana project/task descriptions.
+- Microsoft Planner work items.
+- Teams meeting summaries and discussion threads.
+- Outlook email summaries.
+- Salesforce/HubSpot account and deal notes.
+- SharePoint document contents.
+- Confluence knowledge articles.
+- Service manuals.
+- Operational SOPs.
+- HR policies.
+- Product specifications.
+- Technical architecture documents.
+- Security policies.
+- Incident postmortems.
+- Vendor agreements.
+- Project charters.
+- Customer escalation reports.
+- Business continuity procedures.
+
+Each document must retain:
+- Tenant ID.
+- Synthetic dataset ID.
+- Source system.
+- Source record ID.
+- Source type.
+- Document title.
+- Creation and modification dates.
+- Owner/department.
+- Access-control metadata.
+- Version.
+- Provenance.
+- Document text.
+
+Use fictional identities and reserved example domains. Do not use real customer personal information.
+
+---
+
+# 8. BUILD THE RAG FOUNDATION, NOT JUST A CHAT SCREEN
+
+The synthetic UAT corpus must be ingestible into a working retrieval pipeline.
+
+Implement the following:
+
+1. Source registration.
+2. Document ingestion.
+3. Text extraction.
+4. Normalisation.
+5. Chunking.
+6. Metadata enrichment.
+7. Embedding generation through a configurable embedding provider.
+8. Vector storage.
+9. Keyword/full-text search.
+10. Hybrid retrieval.
+11. Permission filtering.
+12. Context construction.
+13. Grounded answer generation.
+14. Source citations.
+15. Evaluation.
+
+Use the existing database architecture where suitable. Evaluate PostgreSQL with pgvector if supported. Do not duplicate the whole application database into a second data store without justification.
+
+Separate ingestion, embedding and retrieval jobs from ordinary user requests.
+
+## Embedding-provider behaviour
+
+- Use a configured real embedding provider when credentials are available.
+- Never expose provider keys in the browser.
+- If no embedding provider is configured, clearly identify the feature as simulated or unavailable.
+- Do not create random vectors and advertise them as semantic embeddings.
+- Build a replaceable embedding-provider interface.
+
+## RAG user experience
+
+Users should be able to ask questions such as:
+
+- "What is the latest status of the Meridian customer escalation?"
+- "Which engineering tasks are blocking the delivery project?"
+- "Show all unresolved incidents related to payment failures."
+- "What did the team decide during the last project review?"
+- "Which service requests breached their SLA?"
+- "What are the outstanding commitments for this customer?"
+- "Which projects have overdue dependencies?"
+- "Find the relevant onboarding procedure for a new employee."
+
+Responses must show:
+- Answer.
+- Source documents.
+- Source application.
+- Record/document link where available.
+- Relevant source excerpts.
+- Retrieval timestamp.
+- Confidence/limitations.
+- Permission-aware citations.
+
+When evidence is insufficient, the assistant must say it cannot establish the answer from the available sources.
+
+It must not invent a source, record, citation or business fact.
+
+## RAG evaluation
+
+Create a test set with at least 500 grounded questions and expected source references.
+
+Evaluate:
+- Recall@K.
+- Mean reciprocal rank.
+- Citation correctness.
+- Grounded answer quality.
+- Retrieval latency.
+- Permission filtering.
+- Cross-tenant leakage.
+
+Add negative tests proving that a user cannot retrieve another tenant's private documents or restricted Teams/SharePoint content through RAG.
+
+A successful ingestion job does not mean RAG is accurate. Report these separately.
+
+---
+
+# 9. BUILD THE CORE WORK ORCHESTRATION ENGINE
+
+RevPilot must become a tool that performs and verifies work.
+
+It should not be limited to displaying operational information.
+
+## Unified work model
+
+Create a canonical representation of:
+- Tickets.
+- Incidents.
+- Requests.
+- Projects.
+- Tasks.
+- Customers.
+- Accounts.
+- Contacts.
+- Opportunities.
+- Documents.
+- Approvals.
+- Workflow runs.
+
+Every external record must preserve:
+- Provider.
+- Connected instance.
+- Provider record ID.
+- Canonical URL.
+- Entity type.
+- Tenant.
+- Status.
+- Priority.
+- Owner.
+- Last updated.
+- Last synchronised.
+- Correlation ID.
+
+The external provider remains authoritative.
+
+RevPilot stores the minimum required cross-system references and workflow state. Do not replicate full source databases by default.
+
+## End-to-end workflow 1: ticket creation
+
+Employee submits an IT request in RevPilot.
+
+RevPilot:
+1. Classifies the request.
+2. Recommends Jira Service Management, ServiceNow or another approved destination.
+3. Obtains missing required fields.
+4. Applies the organisation's routing policy.
+5. Requests approval where necessary.
+6. Creates the ticket in the chosen destination.
+7. Reads the ticket back.
+8. Stores the linked record reference.
+9. Displays the result in Work.
+10. Tracks subsequent updates.
+
+## End-to-end workflow 2: project task creation
+
+Employee submits a task from RevPilot.
+
+RevPilot:
+1. Selects the destination application.
+2. Discovers available workspaces and project destinations.
+3. Maps required fields.
+4. Validates assignees and permissions.
+5. Creates the task in ClickUp or another connected system.
+6. Reads the task back.
+7. Displays its link and status in RevPilot.
+8. Synchronises subsequent changes.
+
+## End-to-end workflow 3: cross-system coordination
+
+Example:
+
+A customer escalation is identified in CRM.
+
+RevPilot:
+- Creates a ServiceNow/JSM ticket.
+- Creates an engineering task in ClickUp.
+- Notifies the responsible Teams channel.
+- Tracks both activities.
+- Waits for completion.
+- Verifies the results.
+- Updates the originating CRM record only if authorised.
+
+No duplicate ticket or task should be created because of retries or partial failures.
+
+External API calls must never be held inside long-running database transactions.
+
+Use durable execution states, idempotency, reconciliation and audit evidence.
+
+---
+
+# 10. DEVELOPMENT AND DEVELOPER CONSOLE
+
+Keep the employee experience distinct from technical administration.
+
+Create a separate, role-protected Developer Console containing:
+
+- API keys and application registrations.
+- Connector diagnostics.
+- OAuth scopes and consent status.
+- Webhook configuration.
+- Webhook signature/replay testing.
+- Delivery history.
+- Failed-event handling.
+- MCP server and tool inspection.
+- RAG ingestion diagnostics.
+- Embedding and retrieval tests.
+- Workflow traces.
+- Correlation IDs.
+- API documentation.
+- Rate-limit information.
+- Environment-specific diagnostics.
+
+Ordinary employees should not encounter these screens.
+
+Administrator capabilities and developer capabilities must be separately permissioned.
+
+---
+
+# 11. SECURITY AND DATA GOVERNANCE
+
+This is mandatory.
+
+Before expanding external write functionality:
+
+- Eliminate anonymous access to customer-like data.
+- Remove production access through selectable demo personas.
+- Enforce verified server-side identity, organisation membership and RBAC.
+- Establish genuine tenant isolation.
+- Implement PostgreSQL RLS.
+- Use an application database role that cannot bypass RLS.
+- Replace automatic schema pushes with versioned migrations.
+- Add audit coverage for integrations and execution.
+- Add separation of duties for sensitive approvals.
+- Implement per-tenant and per-connection rate limiting.
+- Make external writes idempotent.
+- Support safe token revocation and rotation.
+- Keep secrets exclusively server-side.
+- Never permit LLM-selected arbitrary SQL, shell commands or arbitrary external URLs.
+- Ensure source-system permissions are preserved in search and RAG.
+
+Do not expose real customer systems or data to the synthetic sandbox.
+
+Keep finance, payroll, purchasing, pricing and sensitive ERP writes disabled unless separately authorised and threat-modelled.
+
+---
+
+# 12. REPOSITORY AND ENGINEERING GOVERNANCE
+
+The complete product must live in the canonical GitHub repository:
+
+https://github.com/saidatthasharan/RevOps_AI_Pilot
+
+The intended long-term workspace structure is:
+
+apps/
+- web
+- mobile (future)
+- marketing-site (future)
+
+services/
+- api
+- worker
+
+packages/
+- auth
+- contracts
+- ui
+- integrations
+- agent-runtime
+
+infra/
+- terraform
+- cloudflare
+
+docs/
+- architecture
+- security
+- product
+- operations
+- integrations
+- audits
+
+tests/
+- contracts
+- integration
+- e2e
+
+This is a target structure, not an instruction to create empty placeholder applications.
+
+Inspect the existing AWS infrastructure and current GitHub branches before moving files.
+
+Rules:
+- Never overwrite the AWS infrastructure package.
+- Do not force-push.
+- Do not replace the canonical main branch.
+- Preserve existing history wherever practical.
+- Import the actual Replit source into the agreed application branch.
+- Keep secrets, live credentials, environment values and generated build files out of Git.
+- Update workspace scripts and CI whenever code is relocated.
+- Make small, reviewable commits.
+- Keep the existing infrastructure and product decision PRs intact.
+
+If repository access is unavailable, report the exact authorisation issue. Do not create another repository.
+
+---
+
+# 13. DELIVERY PLAN — IMPLEMENT IN STAGES
+
+Do not attempt a massive unreviewable rewrite.
+
+## Stage 0 — inspect and establish the baseline
+
+- Inspect the current code.
+- Inspect current branch and working tree.
+- Identify active or incomplete agent work.
+- Map every existing route, component, API, database table and connector.
+- Produce a current functionality matrix.
+- Identify what is already implemented and should be retained.
+
+Do not overwrite existing work.
+
+## Stage 1 — product experience and security foundation
+
+- Redesign the application design system and all employee-facing routes.
+- Establish proper employee, admin, developer and UAT tester roles.
+- Remove unsafe demo persona access.
+- Establish real tenant isolation and RLS.
+- Introduce versioned migrations.
+- Implement protected environment separation.
+- Secure the source repository integration.
+
+## Stage 2 — sandbox and synthetic data
+
+- Build Synthetic Data Studio.
+- Build dataset profiles and deterministic generators.
+- Generate relational operational records.
+- Build the multi-source synthetic document corpus.
+- Add background ingestion and generation jobs.
+- Test reset, reseed and isolation.
+
+## Stage 3 — connector foundation
+
+- Complete the connector registry and provider contract.
+- Build employee-facing application discovery.
+- Add admin configuration and consent.
+- Implement connector health and capabilities.
+- Build provider simulators using the same connector contract.
+- Integrate Jira Service Management and ClickUp end-to-end in sandbox.
+
+## Stage 4 — work orchestration
+
+- Build service-request intake.
+- Build project/task intake.
+- Add routing and mapping policies.
+- Add approvals.
+- Add durable execution states and idempotency.
+- Add read-back verification.
+- Add cross-system correlation and status synchronisation.
+
+## Stage 5 — RAG
+
+- Ingest the synthetic corpus.
+- Generate embeddings using a configured provider.
+- Implement hybrid retrieval.
+- Add citations and permission-aware responses.
+- Run the golden evaluation suite.
+- Add retrieval traces.
+
+## Stage 6 — release candidate
+
+- Run complete regression tests.
+- Check security and tenant isolation.
+- Run performance tests against the Standard and Stress datasets.
+- Test connector failures, timeouts and retries.
+- Test sandbox-to-production isolation.
+- Test the UI across desktop, tablet and mobile.
+- Report all capabilities honestly.
+
+Do not publish or deploy anything without explicit approval.
+
+---
+
+# 14. DEFINITION OF DONE
+
+This project is not complete merely because the dashboard looks attractive.
+
+The following acceptance scenarios must work:
+
+1. An employee signs in using a verified organisation identity.
+2. A normal employee cannot access another tenant's information.
+3. The production portal does not show seeded synthetic records.
+4. An authorised tester opens a genuinely isolated sandbox.
+5. The tester generates a Standard synthetic dataset and follows its progress.
+6. The tester ingests multiple source types into the RAG corpus.
+7. The tester runs a grounded question and sees valid source citations.
+8. A user discovers the organisation's available integrations from Home.
+9. A user submits a service request and the selected JSM sandbox connector creates and reads back the ticket.
+10. A user submits a project task and the selected ClickUp sandbox connector creates and reads back the task.
+11. A provider timeout does not create duplicate records.
+12. Revoking provider access stops further actions.
+13. A user cannot use RAG to read a restricted document or another tenant's records.
+14. Developer Console access is denied to ordinary employees.
+15. Every important action is persisted and auditable.
+16. Every visible button, control, filter, form and navigation item works.
+
+## Test requirements
+
+Run and report:
+- Unit tests.
+- API tests.
+- PostgreSQL integration tests.
+- RLS and tenant-isolation tests.
+- Provider simulator tests.
+- Connector sandbox end-to-end tests.
+- RAG retrieval and citation tests.
+- Negative security tests.
+- UI browser tests.
+- Type checking.
+- Linting.
+- Aggregate production build.
+- Performance tests for data generation and search.
+
+Use only explicitly disposable test databases.
+
+Report actual test counts, skipped tests, failures and test environment.
+
+Do not describe simulated integrations as live.
+
+Do not describe mock embeddings as semantic RAG.
+
+Do not claim production readiness based on a successful frontend build.
+
+---
+
+# FINAL PRODUCT OWNER INSTRUCTION
+
+I am not asking for a nicer sales dashboard.
+
+I am asking for an attractive, enterprise-grade, multi-system operating platform that can ingest context, understand information, initiate work, connect tools, coordinate execution and verify outcomes.
+
+The employee must experience RevPilot as one place to get work done across the organisation.
+
+The administrator must experience it as a controllable integration and governance platform.
+
+The developer must experience it as an extensible API, connector, MCP and RAG platform.
+
+The UAT tester must be able to simulate complex operational scenarios using large, realistic datasets without exposing synthetic data to production customers.
+
+**Do not solve this with more cards, more charts or more connector logos. Build the actual operating engine behind the experience.**
+
+Work incrementally, preserve the working source, provide evidence at every stage, and clearly distinguish implemented, simulated, scaffolded, credentials-required and live-verified capabilities.
+
+Start with the current code and complete the stages in dependency order. Do not stop after producing a plan. Implement the work that can safely be completed in the current environment, and report any genuine external dependency or blocker precisely.
