@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "RevPilot AI"
+description = "An auditable, human-approved autonomous revenue operations demo using synthetic CRM data, deterministic analysis and simulated actions."
+version = "1.0.0"
+id = "artifacts/revpilot-ai"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 25324
+
+[services.development]
+run = "pnpm --filter @workspace/revpilot-ai run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/revpilot-ai", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/revpilot-ai/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "25324"
+BASE_PATH = "/"
