@@ -1,0 +1,242 @@
+# Raw output of scripts/validate.sh — run 2026-12-03T05:32:54Z, exit code 0
+# Tools: Terraform v1.16.7, AWS provider 6.72.0 (offline mirror), checkov 3.4.14, detect-secrets 1.5.55, Python 3.13.18
+# Local paths replaced by <repo>/<scratchpad>. No cloud credentials were present; nothing was created.
+
+=== 1. Formatting
+$ terraform fmt -check -recursive
+PASS: terraform fmt -check -recursive
+
+=== 2. Init + validate + mocked plan tests (every module, both environments, bootstrap)
+$ bash -c cd 'modules/alb' && 'terraform' validate -no-color
+Success! The configuration is valid.
+
+PASS: bash -c cd 'modules/alb' && 'terraform' validate -no-color
+$ bash -c cd 'modules/alb' && 'terraform' test -no-color
+tests/origin_auth.tftest.hcl... in progress
+  run "listener_requires_cloudflare_client_certificate"... pass
+  run "missing_ca_bundle_is_refused"... pass
+  run "private_key_in_bundle_is_refused"... pass
+  run "client_certificate_near_expiry_warns"... pass
+tests/origin_auth.tftest.hcl... tearing down
+tests/origin_auth.tftest.hcl... pass
+
+Success! 4 passed, 0 failed.
+PASS: bash -c cd 'modules/alb' && 'terraform' test -no-color
+$ bash -c cd 'modules/ecr' && 'terraform' validate -no-color
+Success! The configuration is valid.
+
+PASS: bash -c cd 'modules/ecr' && 'terraform' validate -no-color
+$ bash -c cd 'modules/ecs_service' && 'terraform' validate -no-color
+Success! The configuration is valid.
+
+PASS: bash -c cd 'modules/ecs_service' && 'terraform' validate -no-color
+$ bash -c cd 'modules/ecs_service' && 'terraform' test -no-color
+tests/security.tftest.hcl... in progress
+  run "tasks_private_secrets_by_reference_and_safe_deploys"... pass
+  run "latest_tag_is_rejected"... pass
+tests/security.tftest.hcl... tearing down
+tests/security.tftest.hcl... pass
+
+Success! 2 passed, 0 failed.
+PASS: bash -c cd 'modules/ecs_service' && 'terraform' test -no-color
+$ bash -c cd 'modules/kms' && 'terraform' validate -no-color
+Success! The configuration is valid.
+
+PASS: bash -c cd 'modules/kms' && 'terraform' validate -no-color
+$ bash -c cd 'modules/monitoring' && 'terraform' validate -no-color
+Success! The configuration is valid.
+
+PASS: bash -c cd 'modules/monitoring' && 'terraform' validate -no-color
+$ bash -c cd 'modules/network' && 'terraform' validate -no-color
+Success! The configuration is valid.
+
+PASS: bash -c cd 'modules/network' && 'terraform' validate -no-color
+$ bash -c cd 'modules/network' && 'terraform' test -no-color
+tests/security.tftest.hcl... in progress
+  run "subnet_tiers_and_isolated_database_routes"... pass
+  run "per_az_nat"... pass
+  run "single_az_is_rejected"... pass
+tests/security.tftest.hcl... tearing down
+tests/security.tftest.hcl... pass
+
+Success! 3 passed, 0 failed.
+PASS: bash -c cd 'modules/network' && 'terraform' test -no-color
+$ bash -c cd 'modules/private_bucket' && 'terraform' validate -no-color
+Success! The configuration is valid.
+
+PASS: bash -c cd 'modules/private_bucket' && 'terraform' validate -no-color
+$ bash -c cd 'modules/private_bucket' && 'terraform' test -no-color
+tests/security.tftest.hcl... in progress
+  run "bucket_is_private_encrypted_and_tls_only"... pass
+tests/security.tftest.hcl... tearing down
+tests/security.tftest.hcl... pass
+
+Success! 1 passed, 0 failed.
+PASS: bash -c cd 'modules/private_bucket' && 'terraform' test -no-color
+$ bash -c cd 'modules/queue' && 'terraform' validate -no-color
+Success! The configuration is valid.
+
+PASS: bash -c cd 'modules/queue' && 'terraform' validate -no-color
+$ bash -c cd 'modules/queue' && 'terraform' test -no-color
+tests/security.tftest.hcl... in progress
+  run "queue_has_encrypted_dlq_and_alarms"... pass
+tests/security.tftest.hcl... tearing down
+tests/security.tftest.hcl... pass
+
+Success! 1 passed, 0 failed.
+PASS: bash -c cd 'modules/queue' && 'terraform' test -no-color
+$ bash -c cd 'modules/rds' && 'terraform' validate -no-color
+Success! The configuration is valid.
+
+PASS: bash -c cd 'modules/rds' && 'terraform' validate -no-color
+$ bash -c cd 'modules/rds' && 'terraform' test -no-color
+tests/security.tftest.hcl... in progress
+  run "database_is_private_encrypted_and_backed_up"... pass
+tests/security.tftest.hcl... tearing down
+tests/security.tftest.hcl... pass
+
+Success! 1 passed, 0 failed.
+PASS: bash -c cd 'modules/rds' && 'terraform' test -no-color
+$ bash -c cd 'modules/secrets' && 'terraform' validate -no-color
+Success! The configuration is valid.
+
+PASS: bash -c cd 'modules/secrets' && 'terraform' validate -no-color
+$ bash -c cd 'modules/secrets' && 'terraform' test -no-color
+tests/security.tftest.hcl... in progress
+  run "containers_only_encrypted_with_cmk"... pass
+tests/security.tftest.hcl... tearing down
+tests/security.tftest.hcl... pass
+
+Success! 1 passed, 0 failed.
+PASS: bash -c cd 'modules/secrets' && 'terraform' test -no-color
+$ bash -c cd 'modules/security_groups' && 'terraform' validate -no-color
+Success! The configuration is valid.
+
+PASS: bash -c cd 'modules/security_groups' && 'terraform' validate -no-color
+$ bash -c cd 'modules/security_groups' && 'terraform' test -no-color
+tests/security.tftest.hcl... in progress
+  run "only_edge_reaches_alb_and_only_app_reaches_db"... pass
+  run "open_internet_origin_is_detectable"... pass
+tests/security.tftest.hcl... tearing down
+tests/security.tftest.hcl... pass
+
+Success! 2 passed, 0 failed.
+PASS: bash -c cd 'modules/security_groups' && 'terraform' test -no-color
+$ bash -c cd 'modules/stack' && 'terraform' validate -no-color
+Success! The configuration is valid.
+
+PASS: bash -c cd 'modules/stack' && 'terraform' validate -no-color
+$ bash -c cd 'envs/staging' && 'terraform' validate -no-color
+Success! The configuration is valid.
+
+PASS: bash -c cd 'envs/staging' && 'terraform' validate -no-color
+$ bash -c cd 'envs/staging' && 'terraform' test -no-color
+tests/plan.tftest.hcl... in progress
+  run "staging_plans_when_gates_confirmed"... pass
+  run "staging_infrastructure_only_needs_no_app_gates"... pass
+  run "staging_blocked_without_access_control_and_sandbox_credentials"... pass
+  run "staging_rejects_customer_data"... pass
+  run "app_tasks_require_origin_authentication"... pass
+  run "image_tag_latest_is_rejected"... pass
+tests/plan.tftest.hcl... tearing down
+tests/plan.tftest.hcl... pass
+
+Success! 6 passed, 0 failed.
+PASS: bash -c cd 'envs/staging' && 'terraform' test -no-color
+$ bash -c cd 'envs/production' && 'terraform' validate -no-color
+Success! The configuration is valid.
+
+PASS: bash -c cd 'envs/production' && 'terraform' validate -no-color
+$ bash -c cd 'envs/production' && 'terraform' test -no-color
+tests/plan.tftest.hcl... in progress
+  run "production_plans_when_release_gate_confirmed"... pass
+  run "production_blocked_until_app_security_fixes_confirmed"... pass
+  run "production_infrastructure_only_needs_no_release_gate"... pass
+  run "production_rejects_demo_mode"... pass
+  run "image_tag_latest_is_rejected"... pass
+  run "resilient_profile_plans_cleanly"... pass
+tests/plan.tftest.hcl... tearing down
+tests/plan.tftest.hcl... pass
+
+Success! 6 passed, 0 failed.
+PASS: bash -c cd 'envs/production' && 'terraform' test -no-color
+$ bash -c cd 'bootstrap' && 'terraform' validate -no-color
+Success! The configuration is valid.
+
+PASS: bash -c cd 'bootstrap' && 'terraform' validate -no-color
+
+=== 3. Module consistency
+$ python3 scripts/check_consistency.py
+consistency: OK
+PASS: python3 scripts/check_consistency.py
+
+=== 4. Security scan (checkov): failed and skipped checks with reasons
+$ python3 scripts/checkov_report.py
+checkov summary: {'passed': 386, 'failed': 0, 'skipped': 43, 'resource_count': 116}
+(checkov 3.4.14 reports the skipped COUNT but lists none in json or cli output; the 32 skip comments below are the
+ only skip mechanism in this repo. Why checkov counts 43 rather than 32 was not determined; a likely cause is
+ module resources being evaluated more than once, which is unverified.)
+
+Documented skips in source (unique):
+  CKV_AWS_18   bootstrap/main.tf                aws_s3_bucket.state                              Access to state is audited via CloudTrail; separate access-log bucket not needed yet.
+  CKV_AWS_144  bootstrap/main.tf                aws_s3_bucket.state                              State is versioned; cross-region replication is optional.
+  CKV2_AWS_62  bootstrap/main.tf                aws_s3_bucket.state                              No consumer for object-created events.
+  CKV_AWS_109  bootstrap/main.tf                aws_iam_policy_document.apply_iam                IAM write actions are limited to roles named revpilot-<env>-*.
+  CKV_AWS_145  modules/alb/main.tf              aws_s3_bucket.logs                               ALB access-log delivery supports only SSE-S3, not KMS.
+  CKV_AWS_18   modules/alb/main.tf              aws_s3_bucket.logs                               This IS the log bucket; logging it would recurse. CloudTrail covers API access.
+  CKV_AWS_144  modules/alb/main.tf              aws_s3_bucket.logs                               Cross-region replication of access logs is not worth the cost at this stage.
+  CKV2_AWS_62  modules/alb/main.tf              aws_s3_bucket.logs                               No consumer for object-created events.
+  CKV2_AWS_28  modules/alb/main.tf              aws_lb.this                                      Edge WAF is Cloudflare; ALB only accepts Cloudflare IPs. AWS WAF is an optional add-on (docs/decisions.md).
+  CKV_AWS_150  modules/alb/main.tf              aws_lb.this                                      Deletion protection is a variable: on in production, off in staging.
+  CKV_AWS_378  modules/alb/main.tf              aws_lb_target_group.app                          TLS terminates at the ALB; ALB-to-task traffic stays inside private subnets. End-to-end TLS is an option in docs/decisions.md.
+  CKV_AWS_18   modules/alb/main.tf              aws_s3_bucket.trust                              Holds one public CA certificate; access logging not needed.
+  CKV_AWS_144  modules/alb/main.tf              aws_s3_bucket.trust                              Cross-region replication not needed for a public CA certificate.
+  CKV2_AWS_62  modules/alb/main.tf              aws_s3_bucket.trust                              No consumer for object-created events.
+  CKV_AWS_145  modules/alb/main.tf              aws_s3_bucket.trust                              Contents are public CA certificates; SSE-S3 is sufficient.
+  CKV_AWS_109  modules/kms/main.tf              aws_iam_policy_document.key                      Standard KMS key policy; "*" in a key policy means this key only.
+  CKV_AWS_111  modules/kms/main.tf              aws_iam_policy_document.key                      Standard KMS key policy; service statements are condition-scoped.
+  CKV_AWS_356  modules/kms/main.tf              aws_iam_policy_document.key                      Standard KMS key policy; "*" in a key policy means this key only.
+  CKV_AWS_394  modules/network/main.tf          aws_availability_zones.available                 Only the first az_count zones (sorted) are used, so a new zone does not change existing subnets.
+  CKV_AWS_338  modules/network/main.tf          aws_cloudwatch_log_group.flow                    Retention is a variable (14-90 days) to control cost; 1 year is a compliance decision.
+  CKV_AWS_18   modules/private_bucket/main.tf   aws_s3_bucket.this                               Server access logging decided when the feature exists (CloudTrail data events are an alternative).
+  CKV_AWS_144  modules/private_bucket/main.tf   aws_s3_bucket.this                               Cross-region replication is a later DR decision.
+  CKV2_AWS_62  modules/private_bucket/main.tf   aws_s3_bucket.this                               No event consumer yet.
+  CKV_AWS_157  modules/rds/main.tf              aws_db_instance.this                             Multi-AZ is a variable: founder cost decision for production (docs/decisions.md).
+  CKV_AWS_293  modules/rds/main.tf              aws_db_instance.this                             Deletion protection is a variable: on in production, off in staging.
+  CKV_AWS_161  modules/rds/main.tf              aws_db_instance.this                             App connects with a password from Secrets Manager; IAM DB auth needs app changes.
+  CKV_AWS_118  modules/rds/main.tf              aws_db_instance.this                             Enhanced monitoring adds cost; CloudWatch basic metrics + alarms used initially.
+  CKV_AWS_353  modules/rds/main.tf              aws_db_instance.this                             Performance Insights left as a founder cost decision.
+  CKV2_AWS_57  modules/secrets/main.tf          aws_secretsmanager_secret.this                   Third-party keys (Clerk, Jira, Gemini) cannot be auto-rotated by AWS; manual rotation is in docs/runbook.md.
+  CKV2_AWS_5   modules/security_groups/main.tf  aws_security_group.alb                           Attached to the ALB in modules/alb (checkov cannot follow module outputs).
+  CKV2_AWS_5   modules/security_groups/main.tf  aws_security_group.app                           Attached to the ECS service in modules/ecs_service.
+  CKV2_AWS_5   modules/security_groups/main.tf  aws_security_group.db                            Attached to the RDS instance in modules/rds.
+  total unique documented skips: 32
+PASS: python3 scripts/checkov_report.py
+
+=== 5. Secret scan
+$ python3 scripts/check_secrets.py
+detect-secrets: 32 finding(s), 32 reviewed false positive(s), 0 new
+PASS: python3 scripts/check_secrets.py
+$ bash -c ! grep -rIlE 'resource "aws_secretsmanager_secret_version"|AKIA[0-9A-Z]{16}|BEGIN (RSA|EC|OPENSSH) PRIVATE KEY' --exclude-dir=.terraform --exclude-dir=.git --exclude-dir=reports --exclude=validate.sh --exclude=check_consistency.py .
+PASS: bash -c ! grep -rIlE 'resource "aws_secretsmanager_secret_version"|AKIA[0-9A-Z]{16}|BEGIN (RSA|EC|OPENSSH) PRIVATE KEY' --exclude-dir=.terraform --exclude-dir=.git --exclude-dir=reports --exclude=validate.sh --exclude=check_consistency.py .
+
+=== 6. Origin authentication functional test (local TLS server, throwaway certificates)
+$ python3 scripts/test_origin_mtls.py
+PASS: direct request, no client certificate              -> REJECTED (SSLError: [SSL: TLSV13_ALERT_CERTIFICATE_REQUIRED] tlsv13 alert certificate required (_ssl.c:2663))
+PASS: certificate from a different CA                    -> REJECTED (SSLError: [SSL: TLSV1_ALERT_UNKNOWN_CA] tlsv1 alert unknown ca (_ssl.c:2663))
+PASS: expired RevPilot client certificate                -> REJECTED (SSLError: [SSL: SSLV3_ALERT_CERTIFICATE_EXPIRED] ssl/tls alert certificate expired (_ssl.c:2663))
+PASS: valid RevPilot client certificate (Cloudflare)     -> HTTP 200
+origin mTLS functional test: OK
+PASS: python3 scripts/test_origin_mtls.py
+
+=== 7. Cost document is up to date with the cost model
+$ bash -c python3 scripts/cost_model.py | diff -q - docs/cost-estimate.md
+PASS: bash -c python3 scripts/cost_model.py | diff -q - docs/cost-estimate.md
+
+=== 8. Script syntax
+$ bash -n scripts/run-migration.sh
+PASS: bash -n scripts/run-migration.sh
+$ bash -n scripts/verify-origin-auth.sh
+PASS: bash -n scripts/verify-origin-auth.sh
+
+ALL CHECKS PASSED

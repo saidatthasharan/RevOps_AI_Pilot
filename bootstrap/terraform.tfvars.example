@@ -1,0 +1,5 @@
+aws_account_id = "000000000000" # REPLACE
+environment    = "staging"
+github_org     = "REPLACE"
+infra_repo     = "revpilot-infra"
+app_repo       = "REPLACE"

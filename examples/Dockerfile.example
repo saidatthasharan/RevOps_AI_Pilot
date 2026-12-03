@@ -1,0 +1,37 @@
+# syntax=docker/dockerfile:1
+# EXAMPLE ONLY — belongs in the APPLICATION repository after review. Not built or tested yet.
+#
+# Depends on an application change that has not been made: Express must serve the built
+# React app (same origin) from STATIC_DIR, with an SPA fallback to index.html for non-/api routes.
+# Lines marked CONFIRM must be checked against the app repo before first use.
+
+ARG NODE_VERSION=24
+FROM node:${NODE_VERSION}-bookworm-slim AS build
+WORKDIR /src
+RUN corepack enable
+# Copy manifests first for better layer caching.
+COPY pnpm-lock.yaml pnpm-workspace.yaml package.json ./
+COPY artifacts ./artifacts
+COPY lib ./lib
+COPY scripts ./scripts
+RUN pnpm install --frozen-lockfile
+
+# The Clerk publishable key is public by design but is baked into the frontend at build time,
+# so each environment needs its own image build (or a runtime config endpoint — see decisions.md).
+ARG VITE_CLERK_PUBLISHABLE_KEY
+ENV VITE_CLERK_PUBLISHABLE_KEY=${VITE_CLERK_PUBLISHABLE_KEY}
+ENV NODE_ENV=production BASE_PATH=/
+# CONFIRM: package names and the Vite output directory.
+RUN pnpm --filter @workspace/revpilot-ai run build \
+ && pnpm --filter @workspace/api-server run build
+
+FROM node:${NODE_VERSION}-bookworm-slim AS runtime
+ENV NODE_ENV=production PORT=8080 STATIC_DIR=/app/public
+WORKDIR /app
+# CONFIRM: whether the esbuild bundle (dist/index.mjs) is self-contained. If it marks packages as
+# external, copy production node_modules too (e.g. via `pnpm deploy --prod`).
+COPY --from=build --chown=node:node /src/artifacts/api-server/dist ./dist
+COPY --from=build --chown=node:node /src/artifacts/revpilot-ai/dist ./public
+USER node
+EXPOSE 8080
+CMD ["node", "--enable-source-maps", "dist/index.mjs"]

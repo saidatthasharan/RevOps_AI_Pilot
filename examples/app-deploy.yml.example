@@ -1,0 +1,67 @@
+# EXAMPLE ONLY — a GitHub Actions workflow for the APPLICATION repository. Not active anywhere.
+# Flow: test -> build image tagged with the Git SHA -> push to ECR -> (approval) -> run DB migration
+# task -> terraform apply with the new image_tag -> ECS rolling deploy waits for health checks.
+# Requires: bootstrap roles (bootstrap/main.tf) and GitHub Environments "staging" and "production"
+# with required reviewers on production.
+
+name: deploy
+on:
+  push:
+    branches: [main]
+
+permissions:
+  id-token: write   # OIDC to AWS; no stored AWS keys
+  contents: read
+
+env:
+  AWS_REGION: ap-south-1
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      image_tag: ${{ steps.meta.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: meta
+        run: echo "sha=${GITHUB_SHA}" >> "$GITHUB_OUTPUT"
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run typecheck
+      - run: pnpm --filter @workspace/api-server test
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.STAGING_ECR_PUSH_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+      - id: ecr
+        uses: aws-actions/amazon-ecr-login@v2
+      - name: Build and push (immutable SHA tag)
+        run: |
+          IMAGE="${{ steps.ecr.outputs.registry }}/revpilot/app-staging:${GITHUB_SHA}"
+          docker build --build-arg VITE_CLERK_PUBLISHABLE_KEY="${{ vars.STAGING_CLERK_PUBLISHABLE_KEY }}" -t "$IMAGE" .
+          docker push "$IMAGE"
+      # Production uses a separate account/repo: repeat with the production push role and key,
+      # or promote the same digest with `crane copy` once the publishable key is served at runtime.
+
+  deploy-staging:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - uses: actions/checkout@v4
+        with: { repository: REPLACE-ORG/revpilot-infra, path: infra }
+      - uses: hashicorp/setup-terraform@v3
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.STAGING_APPLY_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+      - name: Release stage — run migrations with the new image before switching traffic
+        working-directory: infra/envs/staging
+        run: |
+          terraform init -backend-config=backend.hcl
+          ../../scripts/run-migration.sh staging "${{ needs.build.outputs.image_tag }}"
+      - name: Deploy
+        working-directory: infra/envs/staging
+        run: terraform apply -auto-approve -input=false -var "image_tag=${{ needs.build.outputs.image_tag }}"
