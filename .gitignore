@@ -11,3 +11,4 @@ override.tf.json
 *_override.tf
 .env*
 .terraform.lock.hcl
+__pycache__/

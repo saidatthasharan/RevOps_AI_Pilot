@@ -1,0 +1,10 @@
+# Direct CI dependencies for scripts/validate.sh. Exact pins; the full locked tree (exact versions of every transitive package)
+# is requirements-ci.txt, generated from this file by:
+#   uv pip compile requirements-ci.in --python-version 3.12 --python-platform x86_64-manylinux_2_28 -o requirements-ci.txt
+checkov==3.4.14
+# Provides the `detect-secrets` command. This is the fork Checkov depends on and the version that
+# wrote .secrets.baseline ("version": "1.5.55"). Installing the separate `detect-secrets` package as
+# well would overwrite the same Python module, so it is deliberately not listed.
+bc-detect-secrets==1.5.55
+# Imported by scripts/test_origin_mtls.py.
+cryptography==50.0.1
