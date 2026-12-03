@@ -25,7 +25,7 @@ You may use Replit access to the existing app. Do not create a replacement app o
 
 The canonical repository is `https://github.com/saidatthasharan/RevOps_AI_Pilot`.
 
-The branch `app/revpilot-source-import` currently exists but still points to the initial repository commit; it does not contain the app. Import the complete, actual Replit application source there.
+The pre-created branch `app/revpilot-source-import` still points to the initial repository commit and is not the active implementation branch. Use `claude/application-completion` as the single application source-import and implementation branch. Do not create competing copies or push conflicting histories to `app/revpilot-source-import`.
 
 Requirements:
 - Preserve every real source package, API service, database schema, migration if present, UI asset, test, script, configuration example and deployment descriptor needed to reproduce the app.
@@ -42,7 +42,7 @@ Requirements:
 - Add root workspace commands for install, dev, typecheck, lint, test and production build. Pin package manager and runtime versions.
 - Update CI so it tests the actual app workspaces as well as the existing infrastructure checks.
 - Never commit secrets, `.env` values, provider tokens, database credentials, generated build output, Terraform state/plans, real `terraform.tfvars`, private keys or certificates.
-- Push to `app/revpilot-source-import`, open a PR into `main`, and report commit SHA, remote, branch, changed-file count and CI run URL.
+- Push the imported source and all application completion work to `claude/application-completion`, open one reviewed PR into `main` when the UAT acceptance gates pass, and report commit SHA, remote, branch, changed-file count and CI run URL.
 
 If GitHub authorisation or Replit-to-GitHub access prevents the push, stop and give the exact user action required. Do not route code through a different public repository.
 
